@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/* ── Tokens ─────────────────────────────────────────────────────────────
+   Light is the default; dark follows the OS unless the toggle forces one. */
+:root {
+  --bg: #faf9f5;
+  --surface: #f2f0e8;
+  --surface-2: #e9e6dc;
+  --border: #dcd8cc;
+  --text: #1f1e1b;
+  --muted: #64625a;
+  --accent: #b0532f;
+  --accent-soft: #b0532f1f;
+  --on-accent: #faf9f5;
+  --ok: #3b7a3a;
+  --ok-soft: #3b7a3a1f;
+  --bad: #b3412b;
+  --bad-soft: #b3412b1f;
+  --pixel: #1f1e1b;
+  --shadow: 0 1px 2px #0000000d, 0 8px 24px #0000000f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413;
+    --surface: #1b1a18;
+    --surface-2: #23221f;
+    --border: #2f2e2a;
+    --text: #f0eee6;
+    --muted: #a3a197;
+    --accent: #d97757;
+    --accent-soft: #d977571f;
+    --on-accent: #141413;
+    --ok: #86c285;
+    --ok-soft: #86c2851f;
+    --bad: #e5806b;
+    --bad-soft: #e5806b1f;
+    --pixel: #141413;
+    --shadow: 0 1px 2px #0000004d, 0 8px 24px #00000040;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141413;
+  --surface: #1b1a18;
+  --surface-2: #23221f;
+  --border: #2f2e2a;
+  --text: #f0eee6;
+  --muted: #a3a197;
+  --accent: #d97757;
+  --accent-soft: #d977571f;
+  --on-accent: #141413;
+  --ok: #86c285;
+  --ok-soft: #86c2851f;
+  --bad: #e5806b;
+  --bad-soft: #e5806b1f;
+  --pixel: #141413;
+  --shadow: 0 1px 2px #0000004d, 0 8px 24px #00000040;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+a {
+  color: inherit;
+}
+
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.prose-link:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
+}
+
+code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+}
+:not(pre) > code {
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* Dotted reading-progress track, like the screenshot */
+.dots {
+  background-image: radial-gradient(var(--border) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.35s ease;
+}
+a.card:hover,
+button.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Scroll reveal: pure CSS (scroll-driven animations). No JS, so no hydration mismatch.
+   Browsers without support just show the content. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+}
+.pop {
+  animation: pop 0.3s ease both;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+.slide-in {
+  animation: slide-in 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    animation: none !important;
+  }
+}
+
+/* Mermaid diagrams inherit the theme */
+.mermaid-box svg {
+  max-width: 100%;
+  height: auto;
+}

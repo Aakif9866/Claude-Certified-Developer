@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* ── Tokens ─────────────────────────────────────────────────────────────
+   Light is the default; dark follows the OS unless the toggle forces one. */
+:root {
+  --bg: #faf9f5;
+  --surface: #f2f0e8;
+  --surface-2: #e9e6dc;
+  --border: #dcd8cc;
+  --text: #1f1e1b;
+  --muted: #64625a;
+  --accent: #b0532f;
+  --accent-soft: #b0532f1f;
+  --on-accent: #faf9f5;
+  --ok: #3b7a3a;
+  --ok-soft: #3b7a3a1f;
+  --bad: #b3412b;
+  --bad-soft: #b3412b1f;
+  --pixel: #1f1e1b;
+  --shadow: 0 1px 2px #0000000d, 0 8px 24px #0000000f;
+  /* partner hues, tuned to sit next to the terracotta */
+  --c-terra: #b0532f;
+  --c-amber: #9a6a12;
+  --c-sage: #4a7a45;
+  --c-teal: #2b7672;
+  --c-indigo: #4c5cab;
+  --c-plum: #85489a;
+  --c-rose: #a5445f;
+  --aurora-opacity: 0.35;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413;
+    --surface: #1b1a18;
+    --surface-2: #23221f;
+    --border: #2f2e2a;
+    --text: #f0eee6;
+    --muted: #a3a197;
+    --accent: #d97757;
+    --accent-soft: #d977571f;
+    --on-accent: #141413;
+    --ok: #86c285;
+    --ok-soft: #86c2851f;
+    --bad: #e5806b;
+    --bad-soft: #e5806b1f;
+    --pixel: #141413;
+    --shadow: 0 1px 2px #0000004d, 0 8px 24px #00000040;
+    --c-terra: #d97757;
+    --c-amber: #e2aa4f;
+    --c-sage: #93c283;
+    --c-teal: #62bab2;
+    --c-indigo: #8f9ff2;
+    --c-plum: #c592d8;
+    --c-rose: #e48cab;
+    --aurora-opacity: 0.5;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141413;
+  --surface: #1b1a18;
+  --surface-2: #23221f;
+  --border: #2f2e2a;
+  --text: #f0eee6;
+  --muted: #a3a197;
+  --accent: #d97757;
+  --accent-soft: #d977571f;
+  --on-accent: #141413;
+  --ok: #86c285;
+  --ok-soft: #86c2851f;
+  --bad: #e5806b;
+  --bad-soft: #e5806b1f;
+  --pixel: #141413;
+  --shadow: 0 1px 2px #0000004d, 0 8px 24px #00000040;
+    --c-terra: #d97757;
+  --c-amber: #e2aa4f;
+  --c-sage: #93c283;
+  --c-teal: #62bab2;
+  --c-indigo: #8f9ff2;
+  --c-plum: #c592d8;
+  --c-rose: #e48cab;
+  --aurora-opacity: 0.5;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip; /* decorative auroras can't cause sideways scroll; clip (not hidden) keeps sticky working */
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+a {
+  color: inherit;
+}
+
+/* Shared component classes. card / btn* are registered as Tailwind utilities so that
+   regular utilities (md:hidden, border-t-2, bg-surface/80 …) can still override them. */
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.prose-link:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
+}
+
+code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.88em;
+}
+:not(pre) > code {
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* Dotted reading-progress track, like the screenshot */
+.dots {
+  background-image: radial-gradient(var(--border) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+}
+
+@utility card {
+  background-color: var(--surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--border);
+  border-radius: 10px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.35s ease;
+  &:is(a, button):hover {
+    transform: translateY(-3px);
+    border-color: var(--hue, var(--accent));
+    box-shadow: 0 14px 34px -14px color-mix(in oklab, var(--hue, var(--accent)) 55%, transparent);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  &:active {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+@utility btn-primary {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+}
+@utility btn-ghost {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--border);
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Scroll reveal: pure CSS (scroll-driven animations). No JS, so no hydration mismatch.
+   Browsers without support just show the content. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+}
+.pop {
+  animation: pop 0.3s ease both;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+.slide-in {
+  animation: slide-in 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    animation: none !important;
+  }
+}
+
+/* Mermaid diagrams inherit the theme */
+.mermaid-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Colour helpers: set --hue on an element, these pick it up ─────────── */
+@utility hue-text {
+  color: var(--hue, var(--accent));
+}
+@utility hue-soft {
+  background: color-mix(in oklab, var(--hue, var(--accent)) 13%, transparent);
+}
+@utility hue-border {
+  border-color: color-mix(in oklab, var(--hue, var(--accent)) 55%, var(--border));
+}
+.hue-bar {
+  background: linear-gradient(90deg, var(--hue, var(--accent)), color-mix(in oklab, var(--hue, var(--accent)) 60%, var(--c-amber)));
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hue, var(--accent));
+  background: color-mix(in oklab, var(--hue, var(--accent)) 13%, transparent);
+  border: 1px solid color-mix(in oklab, var(--hue, var(--accent)) 35%, transparent);
+}
+
+/* Gradient headline text */
+.grad-text {
+  background: linear-gradient(100deg, var(--c-terra) 10%, var(--c-amber) 45%, var(--c-plum) 90%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: grad-shift 10s ease-in-out infinite alternate;
+}
+@keyframes grad-shift {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Soft animated aurora behind the hero */
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 140%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--aurora-opacity);
+  filter: blur(60px);
+}
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) {
+  width: 42%;
+  height: 60%;
+  left: 5%;
+  top: 10%;
+  background: var(--c-terra);
+}
+.aurora span:nth-child(2) {
+  width: 34%;
+  height: 50%;
+  left: 45%;
+  top: 0;
+  background: var(--c-amber);
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+.aurora span:nth-child(3) {
+  width: 30%;
+  height: 55%;
+  right: 0;
+  top: 25%;
+  background: var(--c-plum);
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+@keyframes drift {
+  to {
+    transform: translate(8%, 12%) scale(1.15);
+  }
+}
+
+/* Thin rainbow rule used under headers */
+.rainbow-rule {
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-terra), var(--c-amber), var(--c-sage), var(--c-teal), var(--c-indigo), var(--c-plum));
+  opacity: 0.8;
+}
+
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--ok) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 26px transparent;
+  }
+}
+.celebrate {
+  animation: ring 1.2s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span,
+  .grad-text {
+    animation: none !important;
+  }
+}

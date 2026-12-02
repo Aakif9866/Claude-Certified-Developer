@@ -1,0 +1,543 @@
+topics : 14,15,16,17,18:
+
+
+date :  30th nov 2026
+
+
+self copy pasted and created document
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+14: llm fundamentals
+
+
+-> llm
+-> tokens
+1 token ≈ ¾ of an English word.
+1,000 tokens ≈ 750 words.
+1 token ≈ 4 English characters on average.
+Important exam concept: Output tokens generally cost more than input tokens. Therefore, unnecessarily long responses can increase your API expenses.
+
+
+-> Context Window:
+A context window is the maximum amount of information a model can process in a single request.
+
+It includes:
+
+System instructions.
+User messages.
+Previous conversation history.
+Tool definitions and results.
+Reference documents.
+Generated output.
+
+
+Context window vs max_tokens
+These two are frequently confused in exams.
+Context window : Maximum total context the request can accommodate
+max_tokens : Maximum output tokens Claude can generate
+
+
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+15: model selection and tradeoffs
+
+
+Haiku: cheapest and fastest. Good for classification, routing, extraction, moderation, and high-volume chat.
+Sonnet: the balanced default for most apps, coding, RAG, and support.
+Opus: strongest reasoning. Use it for complex multi-step agents, deep analysis, and orchestration.
+that table image in telegram is there:
+
+
+Patterns:
+
+
+
+
+Pattern A: Cheap Model Routes, Strong Model Solves
+Imagine a customer support application receiving 10,000 queries.
+
+Instead of sending every query to an expensive model like Opus:
+
+Haiku (Classifier): First checks each query and identifies its category and complexity.
+Simple queries: Haiku handles them directly.
+Complex queries: Sonnet or Opus handles them.
+This approach is called Model Routing.
+
+The cheaper model decides which model should handle the request, while the stronger model handles tasks that require deeper reasoning.
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+ 
+Pattern B: Orchestrator and Workers
+Imagine an AI research agent that needs to investigate a company.
+
+It has to:
+
+Research the company's products.
+Analyse its financial performance.
+Investigate competitors.
+Prepare a final report.
+Instead of one model doing everything, we divide the work:
+
+Opus / Sonnet (Orchestrator): Plans the tasks, assigns work and coordinates the process.
+Haiku (Workers): Each worker handles a smaller task:
+
+Worker 1: Product research.
+Worker 2: Financial analysis.
+Worker 3: Competitor research.
+Orchestrator: Collects the results from all workers and prepares the final report.
+The orchestrator manages the overall workflow, while the cheaper worker models handle individual tasks. Multiple workers can also work in parallel.
+
+
+
+
+Key point: Decide with evals on your data, not public benchmarks or gut feel.
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+16: cost and token management
+
+
+8 cost optimization techniques:
+
+
+1. prompt caching
+2. batches API
+3. use smaller models
+4. trim context
+5. cap output
+6. streaming
+7. parallel calls
+8. token counting
+
+
+very important and usecase specific stuff be clear with these
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+PROMPT CACHING:
+A Cache the stable prefix
+B Why should timestamps be avoided at the beginning?
+C Changing tool definitions
+D Moving breakpoint
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+Cost calculation – Understand the mathematics
+many many calculations and explanations
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+17: context engineering
+
+
+ What is context engineering?
+Context engineering is the management of the information available to an LLM while it performs a task.
+
+
+-> Context bloat happens when unnecessary information keeps accumulating in the context window.
+
+
+->How do you fix context bloat?
+Pruning : Remove unnecessary tool results.
+Retain : the most useful infromation and delete the rest
+__________________________________________________________________________________________________________________________________________________________________________________________
+Context Drift:
+The original constraint becomes buried deep in the history , different from context bloat. The agent might eventually forget or fail to prioritise it.
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+Techniques for managing context
+
+
+A. pruning (Remove old, unnecessary information.)
+B. Compaction ( Compaction means summarising older conversation history into a smaller representation. ).
+In Claude Code, your notes mention /compact.
+C.  Sub-agents
+
+
+Sub-agents are independent agents that perform specific subtasks.
+
+Imagine your main coding agent needs to understand a large repository.
+
+It can delegate:
+
+Agent 1: Analyse authentication.
+Agent 2: Analyse database structure.
+Agent 3: Find API dependencies.
+
+
+Each sub-agent performs its work in a separate context.
+
+
+Note : just like claude subagents there are LangGraph subagents which are very important, Its very important to know the base and multiple implementations...
+https://agentic-ai-course-flame.vercel.app/modules/13/
+
+
+D. External Memory
+ 
+
+
+This means storing information outside the model's context window.
+
+For example, you can store project information in:
+
+Text files.
+JSON files.
+Databases.
+Memory stores.
+Your agent can read the information when needed.
+
+
+Notes: best for saving checkpionts, handoffs, decisions, and important things related to system design tradeoffs..
+
+
+E. Retrieval-Augmented Generation (RAG)
+
+
+This is one of the most important techniques in context engineering.
+
+
+(done this a 1000 times in a. 1000 ways)
+
+
+for extra context:
+
+
+RAG - > RAG + hitl -> RAG +. Reranking + hybrid search -> Adv RAG 1 ( Corrective rag and self rag) -> Agentic RAG -> Graph RAG + multimodal RAG, (knowledge graph also)
+
+
+TRULY THERE ARE LEVELS TO THIS GAME
+-> one day will see the end of this topics FS
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+CONTEXT ORDERING:
+
+
+Your study notes recommend this general structure:
+
+ 
+
+
+[Tools]
+[System instructions]
+[Long reference documents]
+[Conversation history]
+[Current question]
+
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+6. Two common exam traps:
+
+
+Exam trap 1
+"Keep the entire conversation history for maximum accuracy."
+
+Usually wrong for long-running agent workflows.
+
+Why? Unnecessary history increases cost and noise. Use pruning and compaction instead.
+
+ 
+Exam trap 2
+"Just move to a model with a bigger context window."
+
+Usually not the best first solution.
+
+Why? A larger window doesn't solve irrelevant information, context bloat or forgotten constraints.
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
+
+
+18: prompt engineering:
+
+
+Prompt engineering is about designing instructions that make model behaviour more predictable, useful and reliable.
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+1. The principles of good prompting
+
+
+A
+good prompt should specify:
+
+Task – What should Claude do?
+Audience – Who will use the response?
+Format – How should the response look?
+Length – How long should it be?
+Restrictions – What must it avoid?
+
+
+example:
+Weak prompt
+"Summarise this document."
+ 
+Better prompt
+"Summarise this document for a non-technical business manager. Use five bullet points, keep the response under 150 words, include the three most important findings, and do not introduce information that isn't present in the document."
+
+
+
+
+B
+Explain why
+Instead of writing:
+
+Never generate technical jargon.
+Write:
+
+Avoid technical jargon because the responses are intended for non-technical customers who may not understand programming terminology.
+Providing the reason helps the model understand the purpose of the instruction.
+
+
+C
+Separate system prompts and user prompts
+This is important when building applications using the Claude API.
+
+System prompt: Defines the model's role, standing rules and general behaviour.
+User prompt: Contains the specific task and data for the current request.
+
+
+
+
+
+
+D.
+Use XML tags
+XML tags help organise different parts of a prompt.
+
+Imagine you're providing:
+
+Instructions.
+A policy document.
+A customer message.
+Examples.
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+ Prompt Iteration and Evaluation
+Suppose you build an invoice extraction prompt.
+
+Initially, it extracts 80% of invoices correctly.
+
+You modify the prompt and get 85%.
+
+Then you modify it again and get 90%.
+
+How do you know the improvement is real?
+
+You use evaluations.
+
+A good process:
+
+Create a fixed test dataset.
+Run the current prompt.
+Measure its performance.
+Change one part of the prompt.
+Run the same dataset again.
+Compare results.
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+4. Structured Output – Getting Reliable Data
+Structured output means getting data in a fixed format (usually JSON) so that the backend can process it easily.
+Simply asking Claude to return JSON may result in invalid JSON or missing fields.
+Reliability ladder:
+
+Ask for JSON in the prompt – Basic reliability.
+Provide an example JSON structure – Helps Claude follow the expected format.
+Use tool calling with input_schema – Enforces the expected input structure when tool use is forced.
+Use strict structured outputs with JSON Schema – Provides stronger structural guarantees.
+Pydantic can be used to define a data model and generate its JSON Schema.
+Key takeaway: Define the expected structure instead of relying only on prompt instructions.
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+5. Pydantic Validation – Why Is It Necessary?
+Structured output does not guarantee that the extracted information is correct.
+Two types of correctness:
+
+Structural correctness: Required fields and data types are valid.
+Data correctness: Values are accurate and follow business rules.
+Example: An invoice with a total of -450 may have valid JSON but an invalid invoice amount.
+Pydantic validates Claude's response using the defined model:
+Invoice.model_validate(response.content[0].input)
+If validation fails:
+
+Catch the validation error.
+Send the error back to Claude.
+Ask Claude to correct the data.
+Validate the response again.
+Key takeaway: Always validate structured outputs. Correct formatting does not guarantee correct information.
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+6. Other Prompt Engineering Techniques
+- A. Prefilling: Start Claude's response with a partial prefix (e.g., {) to guide the expected output format. Not compatible with extended thinking.
+
+- B. Chain-of-Thought Prompting: Encourage the model to reason through a problem before giving its answer. Useful for complex tasks. Extended thinking can also be used.
+
+- C. Role Prompting: Assign Claude a specific role (e.g., senior Python developer) to guide its perspective, expertise and response.
+
+- D. Prompt Chaining: Break a complex task into multiple prompts, where each stage uses the previous stage's output.
+
+Prompt 1: Extract information.
+Prompt 2: Evaluate information.
+Prompt 3: Generate the final report.
+Key takeaway: These techniques help guide model responses, improve task handling and make complex workflows easier to manage.
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+3 types of prompting :
+1) 0 shot:
+Give Claude an instruction without examples.
+
+Example: "Classify this email as spam or not spam."
+
+
+2) few shots :
+Provide examples to demonstrate the expected behaviour.
+
+Example:
+
+"Win a free iPhone!" → Spam
+"Your meeting is at 3 PM." → Not spam
+Now classify the new email.
+
+
+3) chain of thoughts
+Give the model more opportunity to reason through complex tasks before producing its answer.
+
+Example: Analysing a complex financial calculation or planning a multi-step workflow.
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+topic : extended thinking:
+Extended thinking gives Claude additional space to reason through complex problems before generating its final response.
+
+Consider two tasks:
+
+Task A: Classify an email into one of five categories.
+
+Task B: Analyse a complicated software architecture, identify dependencies, evaluate trade-offs and propose a migration plan.
+
+Task A generally doesn't need extended thinking.
+
+Task B may benefit significantly from it.
+
+However, extended thinking comes with trade-offs:
+
+Increased latency.
+Additional token consumption.
+Higher cost.
+Use it when the improvement in reasoning quality justifies the extra expense.
+
+
+__________________________________________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+

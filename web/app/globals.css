@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+/* ══ Klyro · Vibe 1 "Spectrum" ═══════════════════════════════════════════
+   Pitch-black, neutral surfaces; every area owns one colour; one violet→pink
+   brand gradient; opposite-corner cards; borders over shadows.
+   Light mode keeps the same system on white. */
+
+:root {
+  /* surfaces (light) */
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #eef2f7;
+  --border: #e2e8f0;
+  --text: #334155; /* slate-700 body */
+  --heading: #0f172a;
+  --muted: #5a6577; /* slate, darkened to pass AA on every light surface */
+  /* workhorse accent: teal (700 on white passes AA) */
+  --accent: #0f766e;
+  --accent-soft: color-mix(in srgb, #0f766e 10%, transparent);
+  --on-accent: #ffffff;
+  --ok: #047857;
+  --ok-soft: color-mix(in srgb, #047857 10%, transparent);
+  --bad: #be123c;
+  --bad-soft: color-mix(in srgb, #be123c 9%, transparent);
+  /* area tones (700-level on white: text-safe) */
+  --c-terra: #c2410c; /* orange */
+  --c-amber: #a14a06;
+  --c-teal: #0f766e;
+  --c-sage: #047857; /* emerald */
+  --c-indigo: #4f46e5;
+  --c-plum: #7e22ce; /* purple */
+  --c-rose: #be185d; /* pink */
+  /* brand gradient: deep stops so white text passes on every stop */
+  --brand: linear-gradient(100deg, #4f46e5, #7e22ce 50%, #be185d);
+  --brand-bright: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+  --glow: 0.22;
+  --pixel: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface-2: #151515;
+    --border: #232323;
+    --text: #e5e7eb; /* off-white body, never pure white */
+    --heading: #ffffff;
+    --muted: #9ca3af;
+    --accent: #2dd4bf;
+    --accent-soft: color-mix(in srgb, #2dd4bf 12%, transparent);
+    --on-accent: #ffffff;
+    --ok: #34d399;
+    --ok-soft: color-mix(in srgb, #34d399 12%, transparent);
+    --bad: #fb7185;
+    --bad-soft: color-mix(in srgb, #fb7185 12%, transparent);
+    --c-terra: #fb923c;
+    --c-amber: #fbbf24;
+    --c-teal: #2dd4bf;
+    --c-sage: #34d399;
+    --c-indigo: #a5b4fc;
+    --c-plum: #c084fc;
+    --c-rose: #f472b6;
+    --glow: 0.38;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #151515;
+  --border: #232323;
+  --text: #e5e7eb;
+  --heading: #ffffff;
+  --muted: #9ca3af;
+  --accent: #2dd4bf;
+  --accent-soft: color-mix(in srgb, #2dd4bf 12%, transparent);
+  --on-accent: #ffffff;
+  --ok: #34d399;
+  --ok-soft: color-mix(in srgb, #34d399 12%, transparent);
+  --bad: #fb7185;
+  --bad-soft: color-mix(in srgb, #fb7185 12%, transparent);
+  --c-terra: #fb923c;
+  --c-amber: #fbbf24;
+  --c-teal: #2dd4bf;
+  --c-sage: #34d399;
+  --c-indigo: #a5b4fc;
+  --c-plum: #c084fc;
+  --c-rose: #f472b6;
+  --glow: 0.38;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: clip; /* decorative glows can't cause sideways scroll; clip keeps sticky working */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* Element defaults live in the base layer so utilities (text-*, hue-text, btn-primary) always win */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  code {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.88em;
+  }
+  :not(pre) > code {
+    background: var(--surface-2);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+}
+
+/* Signature: the gradient strip across the very top of the page */
+.top-strip {
+  height: 4px;
+  background: var(--brand-bright);
+}
+
+/* Small meta text (Klyro: text-xs/sm, muted, sans) */
+@utility label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+@utility prose-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Progress track (gradient fills sit on top of this) */
+.dots {
+  background: var(--surface-2);
+}
+
+/* ── Components (as utilities, so md:hidden / border-t-2 / bg-* still override) ── */
+@utility card {
+  background-color: var(--surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--border);
+  border-radius: 1.5rem 0.25rem 1.5rem 0.25rem; /* Klyro: opposite corners */
+  transition: transform 0.2s ease-out, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+  &:is(a, button):hover {
+    transform: translateY(-4px);
+    border-color: var(--hue, var(--accent));
+    box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--hue, var(--accent)) 70%, transparent);
+  }
+}
+
+/* 3px gradient top strip, drawn as a background layer (no overflow clipping) */
+@utility strip {
+  background-image: linear-gradient(90deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 45%, #ec4899));
+  background-size: 100% 3px;
+  background-position: top;
+  background-repeat: no-repeat;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 0.9rem 0.2rem 0.9rem 0.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
+  &:active {
+    transform: scale(0.95);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+/* The one high-emphasis action: brand gradient */
+@utility btn-primary {
+  background-image: var(--brand);
+  color: #ffffff;
+  &:hover:not(:disabled) {
+    filter: brightness(1.12) saturate(1.1);
+  }
+}
+/* Everything else: outlined accent that inverts on hover */
+@utility btn-ghost {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent);
+  &:hover:not(:disabled) {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+}
+
+@utility hue-text {
+  color: var(--hue, var(--accent));
+}
+@utility hue-soft {
+  background: color-mix(in srgb, var(--hue, var(--accent)) 12%, transparent);
+}
+@utility hue-border {
+  border-color: color-mix(in srgb, var(--hue, var(--accent)) 60%, var(--border));
+}
+.hue-bar {
+  background: linear-gradient(90deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 50%, #ec4899));
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.6rem 0.15rem 0.6rem 0.15rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--hue, var(--accent));
+  background: color-mix(in srgb, var(--hue, var(--accent)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hue, var(--accent)) 35%, transparent);
+}
+
+/* Gradient word in headlines */
+.grad-text {
+  background: var(--brand-bright);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: grad-shift 8s ease-in-out infinite alternate;
+}
+@keyframes grad-shift {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Hero glow: blurred gradient blobs in a corner, strength from --glow */
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 140%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--glow);
+  filter: blur(70px);
+}
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) {
+  width: 38%;
+  height: 55%;
+  right: 4%;
+  top: 8%;
+  background: #8b5cf6;
+}
+.aurora span:nth-child(2) {
+  width: 30%;
+  height: 48%;
+  right: 30%;
+  top: 0;
+  background: #ec4899;
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+.aurora span:nth-child(3) {
+  width: 26%;
+  height: 50%;
+  right: -2%;
+  top: 30%;
+  background: #22d3ee;
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+@keyframes drift {
+  to {
+    transform: translate(-8%, 10%) scale(1.15);
+  }
+}
+
+/* Brand gradient rule (dividers, active markers, progress) */
+.rainbow-rule {
+  background: var(--brand-bright);
+}
+
+/* ── Motion (all ≤ 500ms except ambient glow) ─────────────────────────── */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.page-enter {
+  animation: page-in 0.4s ease-out both;
+}
+
+/* Scroll reveal: pure CSS scroll-driven animations (no JS, no hydration mismatch) */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 0.9s ease-out both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+}
+.pop {
+  animation: pop 0.3s ease both;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+.slide-in {
+  animation: slide-in 0.3s ease-out both;
+}
+
+@keyframes ring-out {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 26px transparent;
+  }
+}
+.celebrate {
+  animation: ring-out 1.2s ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal],
+  .aurora span,
+  .grad-text {
+    animation: none !important;
+  }
+}
+
+/* Mermaid diagrams inherit the theme */
+.mermaid-box svg {
+  max-width: 100%;
+  height: auto;
+}

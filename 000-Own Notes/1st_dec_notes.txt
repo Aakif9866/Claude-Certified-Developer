@@ -1,0 +1,81 @@
+check from notes what needs to be done
+
+1 Dec 2026
+
+agent sdk quickstart
+
+
+
+
+
+
+Migrate to Claude Agent SDK
+How the agent loop works Agent SDK reference -
+Python A harness for every task:
+
+
+
+
+topic 1
+https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/
+dynamic workflows in Claude Code also as an extra deepseek harness :
+
+
+This is because the longer Claude works on a complex task in a single context window, the more it becomes susceptible to a few specific failure modes:
+
+Agentic laziness refers to when Claude stops before finishing a particularly complex, multi-part task and declares the job done after partial progress, for example addressing 35 of the 50 items in a security review.
+Self-preferential bias refers to Claude’s tendency to prefer its own results or findings, especially when asked to verify or judge them against a rubric.
+Goal drift refers to the gradual loss of fidelity to the original objective across many turns, especially after compaction. Each summarization step is lossy, and details like edge-case requirements or "don't do X" constraints can get lost.
+
+
+-> dynamic vs static workflows...
+
+
+-> 6 workflow patterns :
+1-> classify and act
+2-> fanout and synthesize
+3 -> adversarial verification
+4 -> Generate and filter
+5 -> Tournament
+6 -> Loop until done
+
+
+USE cases (important)
+-> migration and refactoring
+-> Deep Research
+-> Deep verification
+-> sorting
+-> memory and rule adherence
+-> root cause investivation
+-> triage at a scale
+-> exploration and taste
+-> evals
+-> models and intelligence routing, same as what we learnt in model and optimization
+
+
+
+
+
+
+
+
+
+
+
+
+topic 2 , Building Multi agent systems :
+https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them
+
+
+this one direct implementation, go throught code
+
+
+
+
+things implemented:
+5 (both claude + langgraph way) ,6,7,8
+
+
+
+
+

@@ -1,6 +1,6 @@
 # 04 — Workflow Architecture
 
-**Video:** 0:15:15 → 0:17:26 · **Domain:** D1 Agents & Workflows (14.7%)
+**Domain:** D1 Agents & Workflows (14.7%)
 
 > 💰 **API cost: none.** Notes only. The small code sample is optional (~$0.001 on Haiku). Chapter 07's [quiz coach](../07-agent-patterns-and-frameworks/quiz-coach/) already shows evaluator-optimiser running for real.
 

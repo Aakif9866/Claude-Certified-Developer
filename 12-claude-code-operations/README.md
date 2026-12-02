@@ -1,6 +1,6 @@
 # 12 — Claude Code Operations
 
-**Video:** 3:05:58 → 4:38:23 (**~1h32m, the longest chapter**) · **Domain:** D3 Claude Code (3.1%)
+**Domain:** D3 Claude Code (3.1%)
 
 > 💰 **API cost: none.** The project ([claude-code-kit/](claude-code-kit/)) is plain config files plus a Python hook. Testing the hook is free. Using the kit inside Claude Code runs on your **Claude subscription**, unless `ANTHROPIC_API_KEY` is exported in your shell, in which case Claude Code bills that key. Keep the key in project `.env` files only.
 
@@ -139,7 +139,7 @@ A <code>PostToolUse</code> hook matching Edit/Write that runs the formatter.</de
 <details><summary><b>Q6.</b> Slash command vs skill: which loads without being typed?</summary>
 The skill (matched by its description). A slash command runs only when you invoke it.</details>
 
-## While watching
+## Try it yourself
 - [ ] Try `/init`, `/memory`, `/agents`, `/hooks` yourself
 - [ ] Copy the kit into a test repo and trigger each component once
 

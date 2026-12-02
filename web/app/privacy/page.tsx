@@ -7,6 +7,7 @@ const STORED = [
   ["ccdv:quiz", "localStorage", "Your last 50 quiz runs: mode, score, which question IDs you missed."],
   ["ccdv:last", "localStorage", "The last topic you opened, for 'Continue'."],
   ["ccdv:theme", "localStorage", "Light or dark, if you picked one."],
+  ["ccdv:vibe", "localStorage", "Your colour theme (Colorful Life, Midnight, Minimal, Klyro Classic, Original or Original Colorful), if not the default."],
   ["ccdv:key", "sessionStorage", "Your API key, if you add one. Erased when the tab closes."],
   ["ccdv:spend", "sessionStorage", "Estimated Playground spend for this tab."],
 ];
@@ -18,7 +19,7 @@ export default function PrivacyPage() {
         <p className="label">Last updated 2 December 2026</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight">Privacy</h1>
         <p className="mt-3 text-muted">
-          This is a personal study site that runs on your own computer. It has no accounts, no analytics, no cookies, no ads and no database. Here&apos;s exactly what happens with your data.
+          This is a personal study site. It has no accounts, no analytics, no cookies, no ads and no database. Here&apos;s exactly what happens with your data.
         </p>
       </header>
 
@@ -57,9 +58,10 @@ export default function PrivacyPage() {
             {[
               "You only need a key for the Playground. Every other page works without one.",
               "The key is kept in sessionStorage for this tab only. It is never written to localStorage, a cookie, a file or a log.",
-              "When you run a simulation, the browser sends the key in a request header to this app's own route (/api/claude), which runs on your computer (127.0.0.1). That route forwards it to api.anthropic.com for that one request and then forgets it.",
+              "When you run a simulation, the browser sends the key in a request header to this app's own route (/api/claude), which runs on this site's own server (on your computer when you run it locally). That route forwards it to api.anthropic.com for that one request and then forgets it.",
               "The route refuses requests from other websites, forces the Haiku 5.5 model, caps output at 300 tokens, blocks paid server tools such as web search, and allows at most 20 calls a minute.",
               "A Content-Security-Policy (connect-src 'self') stops this page from sending data to any other address, so even a misbehaving script couldn't send your key elsewhere.",
+              "When the site is hosted (on Vercel), Vercel runs that route and keeps its standard request logs (page, status, time). The route itself never logs or stores your key.",
               "Best practice: create a separate key for this site in the Anthropic Console with a low spend limit, and delete it when you're done studying.",
             ].map((t, i) => (
               <li key={i} className="pl-4 border-l-2 border-line">

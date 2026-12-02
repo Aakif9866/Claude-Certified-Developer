@@ -1,6 +1,6 @@
 # 11 — Configuration Management
 
-**Video:** 2:34:19 → 3:05:58 (~31 min) · **Domain:** D2 Applications & Integration (33.1%) + D3
+**Domain:** D2 Applications & Integration (33.1%) + D3
 
 > 💰 **API cost: none.** Hands-on files live in the [ch 12 Claude Code kit](../12-claude-code-operations/claude-code-kit/) (a ready `CLAUDE.md` + `.claude/settings.json`). Copying it costs nothing.
 

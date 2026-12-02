@@ -1,6 +1,6 @@
 # 19 — AI Application Security
 
-**Video:** 5:45:53 → 5:54:00 · **Domain:** D7 Security & Safety (8.1%)
+**Domain:** D7 Security & Safety (8.1%)
 
 > 💰 **API cost: none.** Notes only. Free hands-on: the [ch 12 hook](../12-claude-code-operations/claude-code-kit/.claude/hooks/block_danger.py) (deterministic action blocking) and the [ch 21 secret scanner](../21-identity-secrets-key-management/secret-scanner/), both $0.
 

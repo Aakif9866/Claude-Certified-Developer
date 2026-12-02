@@ -1,6 +1,6 @@
 # 23 — MCP Server Deployment
 
-**Video:** 7:25:44 ⚠️ (use the player's markers) · **Domain:** D8 Tools & MCP (10.6%)
+**Domain:** D8 Tools & MCP (10.6%)
 
 > 💰 **API cost: none.** The project ([notes-mcp/](notes-mcp/)) is an MCP server: it **never calls Claude**, Claude calls *it*. Its selftest and the MCP Inspector are free. Connecting it to Claude Code uses your subscription (keep `ANTHROPIC_API_KEY` out of your shell profile so Claude Code doesn't bill the API key).
 
@@ -50,7 +50,7 @@ The older HTTP+SSE transport is **deprecated**.
 | Resource | `notes://all` | every note, read-only |
 | Prompt | `summarise_notes` | "summarise my notes in 3 bullets" |
 
-> **SDK version note:** this uses **mcp 2.x**, where the class is `MCPServer` (`from mcp.server.mcpserver import MCPServer`). Course videos and older docs use **mcp 1.x** `FastMCP` (`from mcp.server.fastmcp import FastMCP`). The decorators (`@mcp.tool()`, `@mcp.resource()`, `@mcp.prompt()`) work the same in both.
+> **SDK version note:** this uses **mcp 2.x**, where the class is `MCPServer` (`from mcp.server.mcpserver import MCPServer`). Older courses and docs use **mcp 1.x** `FastMCP` (`from mcp.server.fastmcp import FastMCP`). The decorators (`@mcp.tool()`, `@mcp.resource()`, `@mcp.prompt()`) work the same in both.
 
 ```python
 from mcp.server.mcpserver import MCPServer      # mcp 1.x: from mcp.server.fastmcp import FastMCP

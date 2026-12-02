@@ -271,6 +271,16 @@ export default function QuizApp() {
       const idx = items.map((it, i) => (it.q.level === l ? i : -1)).filter((i) => i >= 0);
       return { l, n: idx.length, c: idx.filter((i) => answers[i] === 0).length };
     }).filter((x) => x.n > 0);
+    // correct/asked per topic, weakest first
+    const topicMap: Record<string, { c: number; n: number }> = {};
+    items.forEach((it, i) => {
+      const e = (topicMap[it.q.topic] ??= { c: 0, n: 0 });
+      e.n++;
+      if (answers[i] === 0) e.c++;
+    });
+    const byTopic = Object.entries(topicMap)
+      .map(([slug, v]) => ({ slug, ...v }))
+      .sort((a, b) => a.c / a.n - b.c / b.n || b.n - a.n);
     return (
       <div className="space-y-10">
         <div className={`card p-8 text-center pop ${passed ? "celebrate" : ""}`}>
@@ -352,12 +362,70 @@ export default function QuizApp() {
             </ol>
           </section>
         )}
+
+        <section>
+          <h2 className="label !text-accent mb-4">By topic</h2>
+          <div className="card overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left border-b border-line">
+                  <th className="label font-normal p-3">Topic</th>
+                  <th className="label font-normal p-3 text-right">Correct</th>
+                  <th className="label font-normal p-3 text-right">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                {byTopic.map(({ slug, c, n }) => (
+                  <tr key={slug} className="border-b border-line last:border-0">
+                    <td className="p-3">
+                      <Link href={`${C.base}/${slug}`} className="prose-link">
+                        {C.find(slug)?.title ?? slug}
+                      </Link>
+                    </td>
+                    <td className="p-3 text-right tabular-nums">
+                      {c}/{n}
+                    </td>
+                    <td className={`p-3 text-right font-mono tabular-nums ${c / n >= PASS ? "text-ok" : "text-bad"}`}>{Math.round((c / n) * 100)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <details className="card p-5 group">
+          <summary className="cursor-pointer font-medium text-heading min-h-8 flex items-center justify-between">
+            Every question ({items.length}) with its topic and difficulty
+            <span className="text-muted transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+              ▾
+            </span>
+          </summary>
+          <ol className="mt-4 divide-y divide-line">
+            {items.map((it, i) => {
+              const ok = answers[i] === 0;
+              return (
+                <li key={it.q.id} className="py-3 grid grid-cols-[2rem_1.5rem_1fr] sm:grid-cols-[2rem_1.5rem_1fr_auto] gap-x-3 gap-y-1 items-start text-sm">
+                  <span className="text-muted tabular-nums">{i + 1}</span>
+                  <span className={ok ? "text-ok" : "text-bad"} aria-label={ok ? "Correct" : "Wrong"}>
+                    {ok ? "✓" : "✕"}
+                  </span>
+                  <span className="line-clamp-2">{it.q.q}</span>
+                  <span className="col-start-3 sm:col-start-auto flex items-center gap-2 flex-wrap sm:justify-end">
+                    <Link href={`${C.base}/${it.q.topic}`} className="prose-link text-xs">
+                      {C.find(it.q.topic)?.title}
+                    </Link>
+                    <LevelChip level={it.q.level} />
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
       </div>
     );
   }
 
   // ── Running ────────────────────────────────────────────────────────────
-  const t = C.find(cur!.q.topic)!;
   const doneCount = answers.filter((a) => a !== null).length;
   return (
     <div className="max-w-3xl">
@@ -375,14 +443,9 @@ export default function QuizApp() {
         <div className="h-full rainbow-rule transition-[width] duration-500 ease-out" style={{ width: `${(doneCount / items.length) * 100}%` }} />
       </div>
 
+      {/* Like the real exam: no topic or difficulty hints while answering. They appear in the results. */}
       <div key={cur!.q.id} className="slide-in">
-        <div className="flex items-center gap-3 flex-wrap">
-          <p className="label">
-            Ch {String(t.n).padStart(2, "0")} · {t.title}
-          </p>
-          {reveal && <LevelChip level={cur!.q.level} />}
-        </div>
-        <h2 className="mt-3 text-xl sm:text-2xl font-medium leading-snug">{cur!.q.q}</h2>
+        <h2 className="text-xl sm:text-2xl font-medium leading-snug">{cur!.q.q}</h2>
 
         <div className="mt-6 space-y-3" role="radiogroup" aria-label="Answers">
           {cur!.order.map((optIdx, i) => {
@@ -416,9 +479,6 @@ export default function QuizApp() {
           <div className="mt-6 card p-5 pop" aria-live="polite">
             <p className={`font-medium ${chosen === 0 ? "text-ok" : "text-bad"}`}>{chosen === 0 ? "Correct." : "Not quite."}</p>
             <p className="mt-1 text-muted">{cur!.q.why}</p>
-            <Link href={`${C.base}/${t.slug}`} className="prose-link label mt-3 inline-block">
-              Revisit {t.title} →
-            </Link>
           </div>
         )}
 

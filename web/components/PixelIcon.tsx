@@ -18,7 +18,7 @@ export default function PixelIcon({ seed, className = "w-14 h-14" }: { seed: str
     }
   }
   return (
-    <svg viewBox="0 0 8 8" className={className} shapeRendering="crispEdges" aria-hidden="true" style={{ borderRadius: "28% 6% 28% 6%", background: "linear-gradient(135deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 55%, #7e22ce))" }}>
+    <svg viewBox="0 0 8 8" className={`icon-chip ${className}`} shapeRendering="crispEdges" aria-hidden="true" style={{ borderRadius: "28% 6% 28% 6%", background: "linear-gradient(135deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 55%, #7e22ce))" }}>
       {cells.map(([x, y], i) => (
         <rect key={i} x={x} y={y} width="1" height="1" fill="#ffffff" fillOpacity="0.92" />
       ))}

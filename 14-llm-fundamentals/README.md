@@ -1,6 +1,6 @@
 # 14 — LLM Fundamentals
 
-**Video:** 4:42:14 → 5:07:17 (~25 min) · **Domain:** D5 Model Selection & Optimization (**16.8%**)
+**Domain:** D5 Model Selection & Optimization (**16.8%**)
 
 > 💰 **API cost: none.** Notes only. Want to count tokens yourself? The `count_tokens` endpoint is **free** (see the [ch 08 API Lab](../08-claude-api-mechanics/api-lab/) Count tokens tab). To estimate costs, use the [ch 16 calculator](../16-cost-and-token-management/cost-calculator/) ($0).
 

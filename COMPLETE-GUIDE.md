@@ -311,4 +311,4 @@ Evals: build the test set first. Grade with code checks, then LLM-as-judge with 
 
 ---
 
-*Sources: the course video, your "CCDV-F Exam Prep — Complete Study Guide" PDF, and the Claude API docs. Check exact limits and parameter names in the docs, because they change between model releases.*
+*Sources: the course, your "CCDV-F Exam Prep — Complete Study Guide" PDF, and the Claude API docs. Check exact limits and parameter names in the docs, because they change between model releases.*

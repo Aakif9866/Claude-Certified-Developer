@@ -89,5 +89,5 @@ export function addSpend(usd: number) {
 }
 
 export function clearAllLocal() {
-  ["ccdv:done", "ccdv:quiz", "ccdv:last", "ccdv:theme"].forEach((k) => write("local", k, null));
+  ["ccdv:done", "ccdv:quiz", "ccdv:last", "ccdv:theme", "ccdv:vibe"].forEach((k) => write("local", k, null));
 }

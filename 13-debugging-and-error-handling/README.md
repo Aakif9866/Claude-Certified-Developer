@@ -1,6 +1,6 @@
 # 13 — Debugging and Error Handling
 
-**Video:** 4:38:23 → 4:42:14 · **Domain:** D4 Evaluation, Testing & Debugging (2.6%)
+**Domain:** D4 Evaluation, Testing & Debugging (2.6%)
 
 > 💰 **API cost: none.** Notes only. Real 404/400/401/connection errors are already demonstrated in the [ch 08 API Lab](../08-claude-api-mechanics/api-lab/) Errors tab (those calls are rejected before generating anything, so they're effectively free).
 

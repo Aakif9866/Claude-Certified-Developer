@@ -1,6 +1,6 @@
 # 15 — Model Selection and Tradeoffs
 
-**Video:** 5:07:17 → 5:13:56 · **Domain:** D5 Model Selection & Optimization (16.8%)
+**Domain:** D5 Model Selection & Optimization (16.8%)
 
 > 💰 **API cost: none.** Notes only. Compare model costs for your own workload with the [ch 16 cost calculator](../16-cost-and-token-management/cost-calculator/) ($0, pure maths).
 

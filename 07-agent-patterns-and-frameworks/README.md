@@ -1,6 +1,6 @@
 # 07 — Agent Patterns and Frameworks
 
-**Video:** 1:43:01 → 1:48:16 · **Domain:** D1 Agents & Workflows (14.7%)
+**Domain:** D1 Agents & Workflows (14.7%)
 
 > 💰 **API cost: this chapter's project calls Claude.** About **$0.001 per quiz question** (5 Haiku calls). `uv run python coach.py --selftest` is free.
 

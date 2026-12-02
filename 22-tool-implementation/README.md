@@ -1,6 +1,6 @@
 # 22 — Tool Implementation
 
-**Video:** 7:08:02 ⚠️ (use the player's markers) · **Domain:** D8 Tools & MCP (10.6%)
+**Domain:** D8 Tools & MCP (10.6%)
 
 > 💰 **API cost: none.** Notes only. Tools are built and run for real in the [ch 06 Expense Analyst](../06-agent-construction-with-claude/expense-agent/tools.py). Read `tools.py` (schemas, error handling) for free, and `uv run python tools.py` runs its selftest without calling Claude.
 

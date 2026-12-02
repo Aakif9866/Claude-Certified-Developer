@@ -1,6 +1,6 @@
 # 24 — Agent Customization
 
-**Video:** 7:39:34 ⚠️ (use the player's markers) · **Domain:** D3 Claude Code + D1 Agents
+**Domain:** D3 Claude Code + D1 Agents
 
 > 💰 **API cost: none.** Every lever below has a working example in the [ch 12 Claude Code kit](../12-claude-code-operations/claude-code-kit/) (CLAUDE.md, command, skill, sub-agent, hook) and the [ch 23 MCP server](../23-mcp-server-deployment/notes-mcp/). Both are free to set up.
 

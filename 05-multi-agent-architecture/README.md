@@ -1,6 +1,6 @@
 # 05 — Multi-Agent Architecture
 
-**Video:** 0:17:26 → (next chapter) · **Domain:** D1 Agents & Workflows (14.7%)
+**Domain:** D1 Agents & Workflows (14.7%)
 
 > 💰 **API cost: this chapter's project calls Claude.** One "Both side by side" run costs about **$0.13** (mostly web-search fees); version A alone about $0.02. Read the code and run `uv run python crew_graph.py --selftest` (free) first. One live run per version is enough to learn it.
 

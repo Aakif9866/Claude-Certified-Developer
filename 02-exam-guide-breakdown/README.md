@@ -1,6 +1,6 @@
 # 02 — Exam Guide Breakdown
 
-**Video:** 0:06:49 → 0:11:29 · **Domain:** all (exam structure)
+**Domain:** all (exam structure)
 
 > 💰 **API cost: none.** Reading only.
 
@@ -71,10 +71,6 @@
 2. Second pass: on each flagged question, underline the constraint word and eliminate two options.
 3. Never leave a blank (no stated penalty for guessing).
 4. Proctoring: clear desk, photo ID that matches your registration name, no phone or watch.
-
-## While watching
-- [ ] Write down any domain weights or topics that differ from the table above
-- [ ] Note the instructor's study-time advice
 
 ## My Notes
 -

@@ -154,14 +154,16 @@ body {
 /* Signature: the gradient strip across the very top of the page */
 .top-strip {
   height: 4px;
-  background: var(--brand-bright);
+  background: var(--rule, var(--brand-bright));
 }
 
 /* Small meta text (Klyro: text-xs/sm, muted, sans) */
 @utility label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size, 0.8rem);
+  font-weight: var(--label-weight, 600);
+  letter-spacing: var(--label-track, 0.02em);
+  text-transform: var(--label-case, none);
   color: var(--muted);
 }
 
@@ -182,11 +184,12 @@ body {
 
 /* ── Components (as utilities, so md:hidden / border-t-2 / bg-* still override) ── */
 @utility card {
-  background-color: var(--surface);
+  /* --card-tint is 0% in Spectrum; Colorful Life tints cards with their area colour */
+  background-color: color-mix(in srgb, var(--hue, var(--surface)) var(--card-tint, 0%), var(--surface));
   border-width: 1px;
   border-style: solid;
   border-color: var(--border);
-  border-radius: 1.5rem 0.25rem 1.5rem 0.25rem; /* Klyro: opposite corners */
+  border-radius: var(--card-radius, 1.5rem 0.25rem 1.5rem 0.25rem); /* Klyro: opposite corners */
   transition: transform 0.2s ease-out, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
   &:is(a, button):hover {
     transform: translateY(-4px);
@@ -198,7 +201,7 @@ body {
 /* 3px gradient top strip, drawn as a background layer (no overflow clipping) */
 @utility strip {
   background-image: linear-gradient(90deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 45%, #ec4899));
-  background-size: 100% 3px;
+  background-size: 100% var(--strip-size, 3px);
   background-position: top;
   background-repeat: no-repeat;
 }
@@ -209,7 +212,7 @@ body {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.15rem;
-  border-radius: 0.9rem 0.2rem 0.9rem 0.2rem;
+  border-radius: var(--btn-radius, 0.9rem 0.2rem 0.9rem 0.2rem);
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
@@ -224,7 +227,7 @@ body {
 /* The one high-emphasis action: brand gradient */
 @utility btn-primary {
   background-image: var(--brand);
-  color: #ffffff;
+  color: var(--on-brand, #ffffff);
   &:hover:not(:disabled) {
     filter: brightness(1.12) saturate(1.1);
   }
@@ -257,7 +260,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border-radius: 0.6rem 0.15rem 0.6rem 0.15rem;
+  border-radius: var(--chip-radius, 0.6rem 0.15rem 0.6rem 0.15rem);
   padding: 0.15rem 0.6rem;
   font-size: 0.72rem;
   font-weight: 600;
@@ -289,7 +292,7 @@ body {
   height: 140%;
   pointer-events: none;
   z-index: -1;
-  opacity: var(--glow);
+  opacity: calc(var(--glow) * var(--glow-mult, 1));
   filter: blur(70px);
 }
 .aurora span {
@@ -330,7 +333,291 @@ body {
 
 /* Brand gradient rule (dividers, active markers, progress) */
 .rainbow-rule {
-  background: var(--brand-bright);
+  background: var(--rule, var(--brand-bright));
+}
+
+/* ══ Vibes: alternative looks, picked in the nav (html[data-vibe]) ═════════
+   Spectrum (no attribute) is the default and is defined above, unchanged.
+   Each vibe only swaps tokens; components never change. */
+
+/* Vibe 2 · Colorful Life: Spectrum's colours, cards tinted with their area colour, stronger glow */
+:root[data-vibe="colorful"] {
+  --card-tint: 5%; /* lighter on white so area-colour text stays ≥ 4.5:1 */
+  --glow-mult: 1.6;
+}
+:root[data-vibe="colorful"][data-theme="dark"] {
+  --card-tint: 9%;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-vibe="colorful"]:not([data-theme="light"]) {
+    --card-tint: 9%;
+  }
+}
+
+/* Vibe 4 · Midnight: the blackest, borders only, no glow. Dark in either mode. */
+:root[data-vibe="midnight"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #0d0d0d;
+  --border: #262626;
+  --text: #e5e7eb;
+  --heading: #ffffff;
+  --muted: #9ca3af;
+  --accent: #2dd4bf;
+  --accent-soft: color-mix(in srgb, #2dd4bf 12%, transparent);
+  --ok: #34d399;
+  --ok-soft: color-mix(in srgb, #34d399 12%, transparent);
+  --bad: #fb7185;
+  --bad-soft: color-mix(in srgb, #fb7185 12%, transparent);
+  --c-terra: #fb923c;
+  --c-amber: #fbbf24;
+  --c-teal: #2dd4bf;
+  --c-sage: #34d399;
+  --c-indigo: #a5b4fc;
+  --c-plum: #c084fc;
+  --c-rose: #f472b6;
+  --glow: 0;
+  color-scheme: dark;
+}
+
+/* Vibe 3 · Minimal: grey ramp only. No strips, glow or gradients; colour only for right/wrong */
+:root[data-vibe="minimal"] {
+  --accent: var(--heading);
+  --accent-soft: color-mix(in srgb, var(--heading) 8%, transparent);
+  --c-terra: var(--heading);
+  --c-amber: var(--heading);
+  --c-teal: var(--heading);
+  --c-sage: var(--heading);
+  --c-indigo: var(--heading);
+  --c-plum: var(--heading);
+  --c-rose: var(--heading);
+  --brand: linear-gradient(var(--heading), var(--heading));
+  --on-brand: var(--bg);
+  --rule: var(--heading);
+  --strip-size: 0px;
+  --glow: 0;
+}
+
+/* Vibe 5 · Klyro Classic: one teal accent; the gradient only on the logo and primary button */
+:root[data-vibe="classic"] {
+  --c-terra: var(--accent);
+  --c-amber: var(--accent);
+  --c-teal: var(--accent);
+  --c-sage: var(--accent);
+  --c-indigo: var(--accent);
+  --c-plum: var(--accent);
+  --c-rose: var(--accent);
+  --rule: var(--accent);
+  --strip-size: 0px;
+  --glow: 0;
+}
+:root[data-vibe="classic"][data-theme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-vibe="classic"]:not([data-theme="light"]) {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface-2: #1c1c1c;
+  }
+}
+
+/* Gradient headline word becomes plain colour where the vibe has no gradients */
+:root[data-vibe="minimal"] .grad-text,
+:root[data-vibe="classic"] .grad-text {
+  background: none;
+  color: var(--accent);
+  animation: none;
+}
+
+/* Vibes 6 & 7 · Original and Original Colorful: the site's first two looks (warm cream / charcoal,
+   terracotta accent, mono labels, evenly rounded cards). Light colours darkened slightly to pass AA. */
+:root[data-vibe="original"],
+:root[data-vibe="warm"] {
+  --bg: #faf9f5;
+  --surface: #f2f0e8;
+  --surface-2: #e9e6dc;
+  --border: #dcd8cc;
+  --text: #1f1e1b;
+  --heading: #1f1e1b;
+  --muted: #64625a;
+  --accent: #a24c2b;
+  --accent-soft: color-mix(in srgb, #a24c2b 12%, transparent);
+  --on-accent: #faf9f5;
+  --ok: #377136;
+  --ok-soft: color-mix(in srgb, #377136 12%, transparent);
+  --bad: #b3412b;
+  --bad-soft: color-mix(in srgb, #b3412b 12%, transparent);
+  --pixel: #1f1e1b;
+  --c-terra: #a24c2b;
+  --c-amber: #885d10;
+  --c-sage: #44703f;
+  --c-teal: #29706c;
+  --c-indigo: #4c5cab;
+  --c-plum: #85489a;
+  --c-rose: #a5445f;
+  --card-radius: 10px;
+  --btn-radius: 6px;
+  --chip-radius: 999px;
+  --label-font: var(--font-geist-mono), ui-monospace, monospace;
+  --label-size: 0.75rem;
+  --label-weight: 400;
+  --label-track: 0.08em;
+  --label-case: uppercase;
+  --brand: linear-gradient(var(--accent), var(--accent));
+  --on-brand: var(--on-accent);
+  color-scheme: light;
+}
+:root[data-vibe="original"][data-theme="dark"],
+:root[data-vibe="warm"][data-theme="dark"] {
+  --bg: #141413;
+  --surface: #1b1a18;
+  --surface-2: #23221f;
+  --border: #2f2e2a;
+  --text: #f0eee6;
+  --heading: #f0eee6;
+  --muted: #a3a197;
+  --accent: #d97757;
+  --accent-soft: color-mix(in srgb, #d97757 12%, transparent);
+  --on-accent: #141413;
+  --ok: #86c285;
+  --ok-soft: color-mix(in srgb, #86c285 12%, transparent);
+  --bad: #e5806b;
+  --bad-soft: color-mix(in srgb, #e5806b 12%, transparent);
+  --pixel: #141413;
+  --c-terra: #d97757;
+  --c-amber: #e2aa4f;
+  --c-sage: #93c283;
+  --c-teal: #62bab2;
+  --c-indigo: #8f9ff2;
+  --c-plum: #c592d8;
+  --c-rose: #e48cab;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-vibe="original"]:not([data-theme="light"]),
+  :root[data-vibe="warm"]:not([data-theme="light"]) {
+    --bg: #141413;
+    --surface: #1b1a18;
+    --surface-2: #23221f;
+    --border: #2f2e2a;
+    --text: #f0eee6;
+    --heading: #f0eee6;
+    --muted: #a3a197;
+    --accent: #d97757;
+    --accent-soft: color-mix(in srgb, #d97757 12%, transparent);
+    --on-accent: #141413;
+    --ok: #86c285;
+    --ok-soft: color-mix(in srgb, #86c285 12%, transparent);
+    --bad: #e5806b;
+    --bad-soft: color-mix(in srgb, #e5806b 12%, transparent);
+    --pixel: #141413;
+    --c-terra: #d97757;
+    --c-amber: #e2aa4f;
+    --c-sage: #93c283;
+    --c-teal: #62bab2;
+    --c-indigo: #8f9ff2;
+    --c-plum: #c592d8;
+    --c-rose: #e48cab;
+    color-scheme: dark;
+  }
+}
+
+/* Original: one terracotta accent everywhere, no strips or glow.
+   Repeated for each mode so it outranks the shared dark block above. */
+:root[data-vibe="original"],
+:root[data-vibe="original"][data-theme="dark"] {
+  --c-terra: var(--accent);
+  --c-amber: var(--accent);
+  --c-sage: var(--accent);
+  --c-teal: var(--accent);
+  --c-indigo: var(--accent);
+  --c-plum: var(--accent);
+  --c-rose: var(--accent);
+  --rule: var(--accent);
+  --strip-size: 0px;
+  --glow: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-vibe="original"]:not([data-theme="light"]) {
+    --c-terra: var(--accent);
+    --c-amber: var(--accent);
+    --c-sage: var(--accent);
+    --c-teal: var(--accent);
+    --c-indigo: var(--accent);
+    --c-plum: var(--accent);
+    --c-rose: var(--accent);
+  }
+}
+:root[data-vibe="original"] .grad-text {
+  background: none;
+  color: var(--accent);
+  animation: none;
+}
+
+/* Original Colorful: a hue per area, warm aurora, terracotta→amber→plum headline */
+:root[data-vibe="warm"] {
+  --brand-bright: linear-gradient(100deg, var(--c-terra) 10%, var(--c-amber) 45%, var(--c-plum) 90%);
+  --rule: linear-gradient(90deg, var(--c-terra), var(--c-amber), var(--c-sage), var(--c-teal), var(--c-indigo), var(--c-plum));
+  --glow: 0.35;
+}
+:root[data-vibe="warm"][data-theme="dark"] {
+  --glow: 0.5;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-vibe="warm"]:not([data-theme="light"]) {
+    --glow: 0.5;
+  }
+}
+:root[data-vibe="warm"] .aurora span:nth-child(1) {
+  background: var(--c-terra);
+}
+:root[data-vibe="warm"] .aurora span:nth-child(2) {
+  background: var(--c-amber);
+}
+:root[data-vibe="warm"] .aurora span:nth-child(3) {
+  background: var(--c-plum);
+}
+:root[data-vibe="warm"] .hue-bar {
+  background: linear-gradient(90deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 60%, var(--c-amber)));
+}
+:root[data-vibe="original"] .hue-bar {
+  background: var(--accent);
+}
+
+/* Both: pixel icons and logo go back to dark pixels on a solid accent square */
+:root[data-vibe="original"] .icon-chip,
+:root[data-vibe="warm"] .icon-chip {
+  background: var(--hue, var(--accent)) !important;
+}
+:root[data-vibe="original"] .icon-chip rect,
+:root[data-vibe="warm"] .icon-chip rect,
+:root[data-vibe="original"] .brand-mark rect:not(:first-of-type),
+:root[data-vibe="warm"] .brand-mark rect:not(:first-of-type) {
+  fill: var(--pixel);
+}
+:root[data-vibe="original"] .brand-mark rect:first-of-type,
+:root[data-vibe="warm"] .brand-mark rect:first-of-type {
+  fill: var(--accent);
+}
+
+/* Bars and icon chips flatten to one colour in the gradient-free vibes */
+:root[data-vibe="minimal"] .hue-bar,
+:root[data-vibe="classic"] .hue-bar {
+  background: var(--hue, var(--accent));
+}
+:root[data-vibe="minimal"] .icon-chip,
+:root[data-vibe="classic"] .icon-chip {
+  background: var(--hue, var(--accent)) !important;
+}
+:root[data-vibe="minimal"] .icon-chip rect,
+:root[data-vibe="minimal"] .brand-mark rect:not(:first-of-type) {
+  fill: var(--bg);
+}
+:root[data-vibe="minimal"] .brand-mark {
+  filter: grayscale(1);
 }
 
 /* ── Motion (all ≤ 500ms except ambient glow) ─────────────────────────── */

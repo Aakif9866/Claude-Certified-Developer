@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: applies the saved theme so there's no flash.
-const themeScript = `(function(){try{var t=localStorage.getItem("ccdv:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+// Also applies the saved vibe (Spectrum = no attribute).
+const themeScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem("ccdv:theme"),v=localStorage.getItem("ccdv:vibe");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);if(v==="colorful"||v==="midnight"||v==="minimal"||v==="classic"||v==="original"||v==="warm")d.setAttribute("data-vibe",v)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

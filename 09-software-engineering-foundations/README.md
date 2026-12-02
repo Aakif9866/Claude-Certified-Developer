@@ -1,6 +1,6 @@
 # 09 — Software Engineering Foundations
 
-**Video:** 2:16:28 → 2:24:36 · **Domain:** D2 Applications & Integration (33.1%)
+**Domain:** D2 Applications & Integration (33.1%)
 
 > 💰 **API cost: none.** Notes only. The async sample is optional (~$0.0005 on Haiku).
 

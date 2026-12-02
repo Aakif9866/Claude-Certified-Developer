@@ -1,6 +1,6 @@
 # 01 — Introduction
 
-**Video:** 0:00:00 → 0:06:49 · **Domain:** none (course overview)
+**Domain:** none (course overview)
 
 > 💰 **API cost: none.** This chapter needs no API calls. The optional "hello" check below costs about $0.0001.
 
@@ -79,10 +79,6 @@ The Claude API via an official SDK, called from their backend.</details>
 
 <details><summary><b>Q4.</b> Two answers both work; one uses a built-in API feature, the other custom code. Which does the exam usually prefer?</summary>
 The built-in feature (simplest thing that works).</details>
-
-## While watching
-- [ ] Note the resources the instructor recommends (cheat sheets, practice exams, flashcards)
-- [ ] Note anything said about exam format or eligibility
 
 ## My Notes
 -

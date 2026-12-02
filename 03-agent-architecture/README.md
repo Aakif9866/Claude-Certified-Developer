@@ -1,6 +1,6 @@
 # 03 — Agent Architecture
 
-**Video:** 0:11:29 → 0:15:15 · **Domain:** D1 Agents & Workflows (14.7%)
+**Domain:** D1 Agents & Workflows (14.7%)
 
 > 💰 **API cost:** the notes are free. The two sample projects call Claude: [1-agent-sdk/my-agent](1-agent-sdk/my-agent/) and [2-managed-agents](2-managed-agents/) use **Sonnet** (about 20× Haiku's price). To save credit, change `model=` to `"claude-haiku-5-5"` before running. Managed Agents also bills **session runtime** on top of tokens, so run it once to see it, then stop.
 
@@ -85,10 +85,6 @@ Managed Agents.</details>
 
 <details><summary><b>Q5.</b> You want Claude Code's built-in tools (Read, Edit, Bash) inside your own Python service. Which option?</summary>
 The Claude Agent SDK.</details>
-
-## While watching
-- [ ] Write the instructor's definition of an agent in your own words
-- [ ] Note any diagram of the agent loop
 
 ## My Notes
 -

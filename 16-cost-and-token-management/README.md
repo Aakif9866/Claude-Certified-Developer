@@ -1,6 +1,6 @@
 # 16 — Cost and Token Management
 
-**Video:** 5:13:56 → 5:17:46 · **Domain:** D5 Model Selection & Optimization (16.8%)
+**Domain:** D5 Model Selection & Optimization (16.8%)
 
 > 💰 **API cost: none.** The project ([cost-calculator/](cost-calculator/)) is pure maths and never calls Claude. Use it to plan *before* you spend real credit.
 

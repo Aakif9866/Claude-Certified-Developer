@@ -1,6 +1,6 @@
 # 08 — Claude API Mechanics
 
-**Video:** 1:48:16 → 2:16:28 (~28 min) · **Domain:** D2 Applications & Integration (**33.1%**, the biggest)
+**Domain:** D2 Applications & Integration (**33.1%**, the biggest)
 
 > 💰 **API cost: this chapter's project calls Claude.** Most tabs cost **< $0.001 per click**; the caching tab is about **$0.01** (three 40K-token calls). The Errors tab is effectively free. Run each tab once, not repeatedly.
 

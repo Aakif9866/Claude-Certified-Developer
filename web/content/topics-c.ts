@@ -206,7 +206,7 @@ exit 0`,
     example: {
       title: "How this site handles your key",
       story:
-        "The Playground keeps your key in sessionStorage, which disappears when you close the tab. It never goes into localStorage, a cookie or a log. It's sent only to this app's /api/claude route on 127.0.0.1, and a Content-Security-Policy blocks the page from sending data to any other address.",
+        "The Playground keeps your key in sessionStorage, which disappears when you close the tab. It never goes into localStorage, a cookie or a log. It's sent only to this site's own /api/claude route, and a Content-Security-Policy blocks the page from sending data to any other address.",
     },
     code: {
       lang: "json",

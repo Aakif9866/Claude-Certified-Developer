@@ -1,6 +1,6 @@
 # 10 — Claude Application Design
 
-**Video:** 2:24:36 → 2:34:19 · **Domain:** D2 Applications & Integration (33.1%)
+**Domain:** D2 Applications & Integration (33.1%)
 
 > 💰 **API cost: none.** Notes only. Streaming is demonstrated in the [ch 08 API Lab](../08-claude-api-mechanics/api-lab/) (Streaming tab, < $0.001).
 

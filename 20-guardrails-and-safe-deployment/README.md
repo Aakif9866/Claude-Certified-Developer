@@ -1,6 +1,6 @@
 # 20 — Guardrails and Safe Deployment
 
-**Video:** 5:54:00 → next chapter (⚠️ big gap in the posted timestamps; use the player's markers) · **Domain:** D7 Security & Safety (8.1%)
+**Domain:** D7 Security & Safety (8.1%)
 
 > 💰 **API cost: none.** The hands-on part is the **PreToolUse hook** in the [ch 12 Claude Code kit](../12-claude-code-operations/claude-code-kit/). Test it for free: `python3 .claude/hooks/block_danger.py --selftest`.
 

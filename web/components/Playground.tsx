@@ -139,7 +139,7 @@ function KeyPanel() {
       )}
       <ul id="key-help" className="text-sm text-muted space-y-1">
         <li>• Kept in this tab&apos;s sessionStorage. Closing the tab erases it. Never saved to localStorage, cookies or disk.</li>
-        <li>• Sent only to this app&apos;s own /api/claude route on your machine, which forwards it to api.anthropic.com and forgets it.</li>
+        <li>• Sent only to this site&apos;s own /api/claude route, which forwards it to api.anthropic.com and forgets it.</li>
         <li>• The route forces Haiku 5.5, caps output at 300 tokens, blocks paid server tools and allows 20 calls a minute.</li>
         <li>
           • Tip: create a separate key with a small spend limit in the Anthropic Console just for this.{" "}

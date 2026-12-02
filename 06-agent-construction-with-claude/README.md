@@ -1,9 +1,8 @@
 # 06 — Agent Construction with Claude
 
-**Video:** posted as 0:10:35 ⚠️ (comes after ch 05, so probably ~0:20). Runs until 1:43:01, the **longest D1 chapter (~1h20m)**
+**Domain:** D1 Agents & Workflows (14.7%)
 
 > 💰 **API cost: this chapter's project calls Claude.** About **$0.001 per question** on Haiku. `uv run python tools.py` (free) checks the tools without calling Claude.
-**Domain:** D1 Agents & Workflows (14.7%)
 
 > **In one line:** an agent is a loop. Call Claude, run the tools it asks for, send the results back, and repeat until it stops asking. You can write that loop yourself (raw Messages API) or let the Claude Agent SDK run it for you.
 

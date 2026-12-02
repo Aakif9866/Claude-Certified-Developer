@@ -6,7 +6,7 @@ const PIXELS = [
 
 export default function Logo({ className = "w-9 h-9" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 8 9" className={className} shapeRendering="crispEdges" aria-hidden="true" style={{ borderRadius: "0.7rem 0.15rem 0.7rem 0.15rem" }}>
+    <svg viewBox="0 0 8 9" className={`brand-mark ${className}`} shapeRendering="crispEdges" aria-hidden="true" style={{ borderRadius: "0.7rem 0.15rem 0.7rem 0.15rem" }}>
       <defs>
         <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#4f46e5" />

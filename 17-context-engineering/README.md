@@ -1,6 +1,6 @@
 # 17 — Context Engineering
 
-**Video:** 5:17:46 → 5:27:19 · **Domain:** D6 Prompt & Context Engineering (11.0%)
+**Domain:** D6 Prompt & Context Engineering (11.0%)
 
 > 💰 **API cost: none.** Notes only. Working examples already exist: `trim_history()` and "load only one chapter" in the [ch 07 quiz coach](../07-agent-patterns-and-frameworks/quiz-coach/coach.py), and sub-agent isolation in [ch 05](../05-multi-agent-architecture/README.md). Read the code for free.
 

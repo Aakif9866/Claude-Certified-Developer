@@ -1,6 +1,6 @@
 # 18 — Prompt Engineering
 
-**Video:** 5:27:19 → 5:45:53 (~18 min) · **Domain:** D6 Prompt & Context Engineering (11.0%)
+**Domain:** D6 Prompt & Context Engineering (11.0%)
 
 > 💰 **API cost: none.** Notes only. Structured outputs already run for real in the [ch 07 quiz coach](../07-agent-patterns-and-frameworks/quiz-coach/coach.py) (`_json_call`). Read that code for free instead of making new calls.
 

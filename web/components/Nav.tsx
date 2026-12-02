@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Logo from "./Logo";
+import VibePicker, { useVibe } from "./VibePicker";
 
 const LINKS = [
   { key: "H", label: "Home", href: "/" },
@@ -33,6 +34,7 @@ function currentTheme(): "light" | "dark" {
 
 function ThemeToggle() {
   const theme = useSyncExternalStore(subscribeTheme, currentTheme, () => "light" as const);
+  const midnight = useVibe() === "midnight"; // Midnight is dark-only, so the toggle has nothing to do
   const next = theme === "dark" ? "light" : "dark";
   return (
     <button
@@ -44,8 +46,9 @@ function ThemeToggle() {
         } catch {}
       }}
       className="btn btn-ghost !px-3 text-sm"
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
+      disabled={midnight}
+      aria-label={midnight ? "Midnight theme is always dark" : `Switch to ${next} mode`}
+      title={midnight ? "Midnight theme is always dark" : `Switch to ${next} mode`}
     >
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="transition-transform duration-500" style={{ transform: theme === "dark" ? "rotate(180deg)" : "none" }}>
         <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -106,6 +109,7 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <VibePicker />
           <ThemeToggle />
           <button
             type="button"

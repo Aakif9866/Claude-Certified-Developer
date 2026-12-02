@@ -1,6 +1,6 @@
 # 21 — Identity, Secrets, and Key Management
 
-**Video:** 6:58:51 ⚠️ (past the video's 6:57:40 length; use the player's markers) · **Domain:** D7 Security & Safety (8.1%)
+**Domain:** D7 Security & Safety (8.1%)
 
 > 💰 **API cost: none.** The project ([secret-scanner/](secret-scanner/)) is one Python file using only the standard library: no install, no API.
 

@@ -1,6 +1,6 @@
 # CCDV Zero to Hero (personal study site)
 
-A local website for the Claude Certified Developer course. It has all 24 topics in learning order, each starting with the architecture decision behind it. It also has an exam-style quiz (366 Developer + 142 Architect questions, including "Choose 2/3" multiple-response, and a 53-question mock weighted by exam domain), a progress tracker and a small API playground. Light and dark themes are both available.
+A local website for the Claude Certified Developer course. It has all 24 topics in learning order, each starting with the architecture decision behind it. It also has an exam-style quiz (378 Developer + 142 Architect questions, including "Choose 2/3" multiple-response, and a 53-question mock weighted by exam domain), a progress tracker and a small API playground. Light and dark themes are both available.
 
 ## Run it
 

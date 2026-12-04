@@ -19,13 +19,17 @@ The loop, once per chunk (~10-15 min total):
              -> the actual JSON that comes back, tied to a REAL app scenario
              (chatbot, support bot, doc pipeline...). No vague one-liners.
              Questions only on what the examples showed (stay inside the chunk).
+  1b. DOUBTS Reading ends with "Any doubts?". NO questions yet. I ask anything unclear,
+             Claude re-explains with more context/examples until I say "go".
+             Readings explain the WHY and background first (assume I know nothing),
+             and show multi-step flows as a numbered timeline with JSON at each step.
   2. ASK     Claude asks 3-4+ questions:
                - 1 recall       (what is X / what does Y return)
                - 1-2 scenario   (a team wants..., which do you pick and why)
                - 1 trap         (looks right, is wrong; the classic exam distractor)
   3. ANSWER  I answer in my own words. No peeking at the README.
-  4. CORRECT Claude marks each answer  OK / PARTIAL / WRONG, explains the miss,
-             and gives a one-line rule to remember.
+  4. CLARIFY Claude marks each answer  OK / PARTIAL / WRONG, gives a one-line rule,
+             and for every WRONG / "not sure" re-teaches it from scratch (new walkthrough).
   5. RECHECK Score below 3/4 -> one more question on the miss before moving on.
   6. REVIEW  Every 3 chunks -> 5 mixed questions from earlier chunks (spaced repetition).
   7. BUILD   End of each topic -> the hands-on task in section C,
@@ -42,10 +46,10 @@ B. CHUNK MAP  (20 chunks)
 ======================================================================
 
 08 — CLAUDE API MECHANICS   (08-claude-api-mechanics/README.md)
-  [ ] 08.1  Messages API basics (roles, system, max_tokens, content blocks)
-  [ ] 08.2  stop_reason: end_turn / max_tokens / tool_use / stop_sequence / refusal
-  [ ] 08.3  Streaming (SSE events, when to stream)
-  [ ] 08.4  Vision & documents (images, PDFs, base64 vs URL)
+  [x] 08.1  Messages API basics (roles, system, max_tokens, content blocks)
+  [x] 08.2  stop_reason: end_turn / max_tokens / tool_use / stop_sequence / refusal
+  [x] 08.3  Streaming (SSE events, when to stream)
+  [x] 08.4  Vision & documents (images, PDFs, base64 vs URL)
   [ ] 08.5  Thinking (current API, budgets, when it helps)
   [ ] 08.6  Prompt caching (cache_control, usage fields, what breaks the cache)
   [ ] 08.7  Message Batches API (50% cost, async, when NOT to use)
@@ -111,3 +115,36 @@ date        | chunk | score | weak spots / rule to remember
             |       |       | Missed: system is top-level not a role; content[] is a list
             |       |       | (loop on type=="text"); tool_result goes in a USER message.
             |       |       | NEXT: answer the 4 re-check questions, then tick 08.1.
+2026-12-04  | 08.1R | 2.5/4 | Re-check: Q1 PARTIAL (forgot to DELETE the system-role msg),
+            |       |       | Q2 PARTIAL (no safe line), Q3 WRONG (tool_result), Q4 OK.
+            |       |       | Q3 re-asked inside the 08.2 questions. 08.1 ticked.
+2026-12-04  | 08.2  | 1.5/5 | IN PROGRESS. Q1 OK, Q4 PARTIAL; Q2 (max_tokens truncation),
+            |       |       | Q3 (tool_use loop), Q5 (tool_result) not understood.
+            |       |       | Loop upgraded: doubts pause after reading, more background.
+            |       |       | NEXT: doubts on the re-teach, then a fresh 08.2 question set.
+2026-12-04  | 08.2b | 2.5/5 | Fresh set. Q3 OK (loop on tool_use). Q1/Q2/Q5 PARTIAL (said what,
+            |       |       | not what to DO; Q5 didn't name the fix end_turn->tool_use).
+            |       |       | Q4 tool_result WRONG 3rd time -> re-taught as 4-question recipe.
+            |       |       | Re-check (pharmacy toolu_31) SKIPPED at user's request; 08.2 ticked.
+            |       |       | CARRY: tool_result recipe must be in the 08.3 review round (after 08.3).
+2026-12-04  | 08.3  |  -    | IN PROGRESS. Reading + doubts done (blocks = items of content[],
+            |       |       | delta = piece added to a block; 200 first, error event mid-stream).
+            |       |       | NEXT: 08.3 questions, then review round (08.1-08.3 + tool_result CARRY).
+2026-12-04  | 08.3  | 3.5/5 | Q2 Q4 Q5 OK, Q1 PARTIAL (c: stop_reason is in message_delta),
+            |       |       | Q3 WRONG (partial_json: invalid alone, buffer until content_block_stop).
+            |       |       | REVISION (carry): tool_result recipe | stop_reason in message_delta |
+            |       |       | buffer input_json_delta. User asked to move on: review round
+            |       |       | (08.1-08.3 + these 3) is due right after the 08.4 questions.
+2026-12-04  | 08.4  | 2/5   | Q1 a,b OK; c PARTIAL (base64 = bytes->text to fit in JSON).
+            |       |       | Q2 PARTIAL (need image block + text block, not a path).
+            |       |       | Q3 OK-ish (forgot: prompt caching makes repeat input cheap).
+            |       |       | Q4 skipped (rule: halve each side = 1/4 tokens).
+            |       |       | Q5 WRONG (JPEG IS supported; media_type must match -> image/jpeg).
+            |       |       | REVISION (carry): media_type must match file | Files API != cheaper tokens.
+            |       |       | NEXT: review round R1 (08.1-08.4 + carries), then 08.5.
+2026-12-04  | R1    |  -    | PAUSED by user. R1 questions were ASKED but not answered. Ask them
+            |       |       | again on resume: R1 tool_result toolu_31 "In stock: 42 strips" (4-step
+            |       |       | recipe) | R2 which streaming event has stop_reason | R3 buffer
+            |       |       | '{"city"' + ': "Pune"}', parse at which event | R4 PNG sent as
+            |       |       | image/jpeg, fix | R5 max_tokens + json.loads crash, check + fix.
+            |       |       | THEN 08.5 Thinking.

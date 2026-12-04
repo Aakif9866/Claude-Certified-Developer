@@ -1,4 +1,4 @@
-08.1 — MESSAGES API BASICS            (learned 2026-12-04, status: re-check pending)
+08.1 — MESSAGES API BASICS            (learned 2026-12-04, status: done, re-check 2.5/4)
 Source: 08-claude-api-mechanics/README.md section 1
 
 RULES TO REMEMBER
@@ -104,9 +104,18 @@ Use LangGraph when you need: many users (thread_id), surviving restarts
 Exam: "how does Claude remember previous turns?" -> the CLIENT re-sends the history.
 
 
-RE-CHECK QUESTIONS (still to answer)
+RE-CHECK QUESTIONS (answered 2026-12-04, 2.5/4)
 ------------------------------------
 Q1. Fix: messages=[{"role":"system","content":"Answer in French."},{"role":"user","content":"Hello"}]
 Q2. content = [{"type":"tool_use",...}] -> what does resp.content[0].text do? Write the safe line.
 Q3. Tool returned "25°C" for toolu_9. Write the message to append (role, block type, id).
 Q4. Turn 10 of a chat: does the call send only message 10 or all? Effect on input_tokens?
+
+ANSWERS / CORRECTIONS
+Q1 PARTIAL. Add system="Answer in French." at top level AND delete the system-role message
+   (if it stays, the call fails with 400).
+Q2 PARTIAL. Raises AttributeError: a tool_use block has no .text.
+   Safe: text = "".join(b.text for b in resp.content if b.type == "text")   -> "" here
+Q3 WRONG. history.append({"role": "user", "content": [
+     {"type": "tool_result", "tool_use_id": "toolu_9", "content": "25°C"}]})
+Q4 OK. All 10 go every time; input_tokens grows each turn (stateless API).

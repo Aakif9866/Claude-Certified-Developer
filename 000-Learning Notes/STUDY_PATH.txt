@@ -1,0 +1,21 @@
+CCDV-F STUDY PATH — all 8 domains
+Made: 2026-12-04.  Order = exam weight first (D2 + D5 = ~50% of marks).
+
+#  Domain                               Weight  Topics            Chunks  Est. time*
+1  D2 Applications & Integration        33.1%   08 09 10 11       20      ~5-6 h   <- NOW (08.4 done)
+2  D5 Model Selection & Optimization    16.8%   14 15 16          10      ~2.5 h
+3  D1 Agents & Workflows                14.7%   03 04 05 06 07    17      ~4 h
+4  D6 Prompt & Context Engineering      11.0%   18 17             10      ~2.5 h
+5  D8 Tools & MCP                       10.6%   22 23              9      ~2 h
+6  D7 Security & Safety                  8.1%   19 20 21           9      ~2 h
+7  D3 Claude Code                        3.1%   12 24              6      ~1 h
+8  D4 Evaluation, Testing & Debugging    2.6%   13                 4      ~45 min
+                                                         total  ~85      ~20 h
+* ~15 min per chunk incl. doubts + questions. Topic 08 is the densest; most others are
+  1/3 its size and more conceptual, so they go faster.
+
+How to run: "continue from D5" (etc.) -> Claude reads <domain>/learning_plan.txt.
+Same loop everywhere (see D2/learning_plan.txt section A).
+
+After all 8: 2 full mock exams (53 questions, 120 min) using the web/ quiz, then
+re-teach the weakest 5 areas from the revision items.

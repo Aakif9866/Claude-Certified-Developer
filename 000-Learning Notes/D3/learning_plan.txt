@@ -1,0 +1,45 @@
+D3 — CLAUDE CODE — LEARNING PLAN
+Exam weight: 3.1% (small: don't over-study)   Topics: 12 Claude Code Operations | 24 Agent Customization
+Study order: #7 of 8 (see ../STUDY_PATH.txt)
+
+To start any session, tell Claude:   "continue from D3"
+Claude reads this file, finds the first open re-check / revision item / unchecked [ ] chunk,
+and runs the loop.
+
+Method: SAME loop as D2 (../D2/learning_plan.txt section A):
+  read ~5 min (context first, analogy, wrong -> right -> real output, timelines)
+  -> "Any doubts?" pause -> questions -> clarify (re-teach misses from scratch)
+  -> re-check if < 3/4 (skipped = REVISION carry) -> review every 3 chunks -> log.
+Notes per chunk: D3/<chunk>_<topic>.txt
+Size: READMEs ~105-150 lines. Overlaps with 11 (D2 config), so it goes fast after D2.
+
+======================================================================
+B. CHUNK MAP  (6 chunks)
+======================================================================
+12 — CLAUDE CODE OPERATIONS   (12-claude-code-operations/README.md)
+  [ ] 12.1  Core components + interaction modes
+  [ ] 12.2  Permission modes + slash commands to know
+  [ ] 12.3  Hooks + quick scenario rules
+
+24 — AGENT CUSTOMIZATION   (24-agent-customization/README.md)
+  [ ] 24.1  Customization levers (lightest -> heaviest) + skills in depth
+  [ ] 24.2  Sub-agents + Agent SDK equivalents + "which lever?" table
+  [ ] D3.R  Review round (12 + 24)
+  [ ] D3.FINAL  8 mixed D3 questions (~10 min)
+
+======================================================================
+C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
+======================================================================
+12  Read 12-claude-code-operations/claude-code-kit/CLAUDE.md and say which file/level each rule
+    belongs in. Bonus: you already built a real skill (learn-things) on 2026-12-04.
+
+======================================================================
+D. REVISION ITEMS (carried misses; clear when answered OK in a review)
+======================================================================
+  (none yet)
+
+======================================================================
+E. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------

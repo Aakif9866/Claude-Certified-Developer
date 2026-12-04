@@ -1,0 +1,48 @@
+D6 — PROMPT & CONTEXT ENGINEERING — LEARNING PLAN
+Exam weight: 11.0%   Topics: 18 Prompt Engineering | 17 Context Engineering
+Study order: #4 of 8 (see ../STUDY_PATH.txt)
+
+To start any session, tell Claude:   "continue from D6"
+Claude reads this file, finds the first open re-check / revision item / unchecked [ ] chunk,
+and runs the loop.
+
+Method: SAME loop as D2 (../D2/learning_plan.txt section A):
+  read ~5 min (context first, analogy, wrong -> right -> real output, timelines)
+  -> "Any doubts?" pause -> questions -> clarify (re-teach misses from scratch)
+  -> re-check if < 3/4 (skipped = REVISION carry) -> review every 3 chunks -> log.
+Notes per chunk: D6/<chunk>_<topic>.txt
+Size: READMEs ~85-125 lines. Conceptual with before -> after prompt examples. 18 first (basics), then 17.
+
+======================================================================
+B. CHUNK MAP  (10 chunks)
+======================================================================
+18 — PROMPT ENGINEERING   (18-prompt-engineering/README.md)
+  [ ] 18.1  Principles + the prompt template
+  [ ] 18.2  Structured output: the reliability ladder
+  [ ] 18.3  Other techniques + before -> after examples
+  [ ] 18.R  Review round + exam corner
+
+17 — CONTEXT ENGINEERING   (17-context-engineering/README.md)
+  [ ] 17.1  Two failure modes (bloat / drift) + fixes
+  [ ] 17.2  Ordering for quality + caching
+  [ ] 17.3  RAG basics
+  [ ] 17.4  Context editing vs compaction vs memory
+  [ ] 17.R  Review round + exam corner
+  [ ] D6.FINAL  12 mixed D6 questions, exam style (~15 min)
+
+======================================================================
+C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
+======================================================================
+18  Rewrite 3 bad prompts from a real app using the template; predict what improves.
+17  Take a 20-turn support chat and decide what to keep, summarise, retrieve or drop.
+
+======================================================================
+D. REVISION ITEMS (carried misses; clear when answered OK in a review)
+======================================================================
+  (none yet)
+
+======================================================================
+E. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------

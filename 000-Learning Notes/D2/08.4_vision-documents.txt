@@ -1,0 +1,22 @@
+08.4 — VISION & DOCUMENTS            (learned 2026-12-04, 2/5, items for revision)
+Source: 08-claude-api-mechanics/README.md section 4; lab: api-lab/lab.py vision()
+
+RULES
+  content becomes a LIST: [file block, text question]   (file FIRST)
+  photo/screenshot -> {"type": "image", ...}   PDF -> {"type": "document", ...}
+  source: base64 (+ media_type) | url (must be public) | file (Files API file_id)
+  Image formats: JPEG, PNG, GIF, WebP. media_type MUST match the real file
+     (JPEG labelled image/png -> error; fix: "image/jpeg")          (REVISION)
+  base64 = file bytes written as plain text so they fit inside JSON.
+  Claude can't open paths on your machine ("/uploads/x.jpg" is just text to it).
+  PDFs: Claude reads text AND page images (tables, charts, scans).
+  Files API: upload once, reuse file_id. Saves re-uploading, NOT tokens.
+     Cheap repeated input = prompt caching (08.6).                   (REVISION)
+  Image tokens ~ width x height / 750.  Halve each side -> 1/4 the tokens.
+     1500x1000 -> 2000 tokens; 750x500 -> 500 tokens (4x cheaper).
+
+RIGHT CALL
+  data = base64.standard_b64encode(open("receipt.jpg","rb").read()).decode()
+  content = [
+    {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}},
+    {"type": "text", "text": "What is the total on this receipt?"}]

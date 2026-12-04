@@ -1,0 +1,66 @@
+D1 — AGENTS & WORKFLOWS — LEARNING PLAN
+Exam weight: 14.7%   Topics: 03 Agent Architecture | 04 Workflows | 05 Multi-agent | 06 Agent Construction | 07 Patterns & Frameworks
+Study order: #3 of 8 (see ../STUDY_PATH.txt)
+
+To start any session, tell Claude:   "continue from D1"
+Claude reads this file, finds the first open re-check / revision item / unchecked [ ] chunk,
+and runs the loop.
+
+Method: SAME loop as D2 (../D2/learning_plan.txt section A):
+  read ~5 min (context first, analogy, wrong -> right -> real output, timelines)
+  -> "Any doubts?" pause -> questions -> clarify (re-teach misses from scratch)
+  -> re-check if < 3/4 (skipped = REVISION carry) -> review every 3 chunks -> log.
+Notes per chunk: D1/<chunk>_<topic>.txt
+Size: Mixed: 03/04 short and conceptual; 05/06/07 longer, with labs. Builds on 08.2 (tool loop).
+
+======================================================================
+B. CHUNK MAP  (17 chunks)
+======================================================================
+03 — AGENT ARCHITECTURE   (03-agent-architecture/README.md)
+  [ ] 03.1  What is an agent + building blocks
+  [ ] 03.2  Workflow vs agent (most tested D1 idea)
+  [ ] 03.3  Four ways to build an agent with Claude + why agents fail
+  [ ] 03.R  Review round
+
+04 — WORKFLOW ARCHITECTURE   (04-workflow-architecture/README.md)
+  [ ] 04.1  Prompt chaining + routing
+  [ ] 04.2  Parallelisation + orchestrator-workers
+  [ ] 04.3  Evaluator-optimiser + minimal chaining code
+  [ ] 04.R  Review round
+
+05 — MULTI-AGENT   (05-multi-agent-architecture/README.md)
+  [ ] 05.1  Why more than one agent + model decides vs code decides
+  [ ] 05.2  Research Brief Crew walkthrough (LangGraph vs sub-agents)
+  [ ] 05.R  Review round + exam corner
+
+06 — AGENT CONSTRUCTION   (06-agent-construction-with-claude/README.md)
+  [ ] 06.1  Two ways to build + the raw agent loop (memorise)
+  [ ] 06.2  Claude Agent SDK
+  [ ] 06.3  Deployment: self-hosted vs Anthropic-hosted + exam corner part 2
+  [ ] 06.R  Review round
+
+07 — PATTERNS & FRAMEWORKS   (07-agent-patterns-and-frameworks/README.md)
+  [ ] 07.1  Agent design patterns
+  [ ] 07.2  Frameworks the exam names + the decision ladder
+  [ ] 07.R  Review round + exam corner part 2
+  [ ] D1.FINAL  15 mixed D1 questions, exam style (~20 min)
+
+======================================================================
+C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
+======================================================================
+04  Draw each of the 5 patterns as boxes + arrows for one real app (support bot).
+05  Trace 05-multi-agent-architecture/research-crew/crew_graph.py: predict which node runs next.
+06  Fake-model run of expense-agent/loop_raw.py (already done 2026-12-04, script in
+    scratchpad): now break it on purpose (send tool_result as role "tool") and predict the error.
+07  Read quiz-coach/coach.py and name which pattern each function uses.
+
+======================================================================
+D. REVISION ITEMS (carried misses; clear when answered OK in a review)
+======================================================================
+  (none yet)
+
+======================================================================
+E. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------

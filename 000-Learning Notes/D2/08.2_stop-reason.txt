@@ -1,0 +1,35 @@
+08.2 — stop_reason            (learned 2026-12-04, status: done 2.5/5, tool_result re-check carried to review)
+Source: 08-claude-api-mechanics/README.md section 2
+
+RULES TO REMEMBER
+  end_turn      finished          -> show the answer
+  max_tokens    cut off at YOUR cap -> don't parse/trust it; raise cap or continue
+  stop_sequence hit your marker   -> resp.stop_sequence says which; marker NOT in text
+  tool_use      a PAUSE, not the end -> run tool, send tool_result, call again
+  pause_turn    server tool paused -> append the assistant content unchanged, call again
+  refusal       safety decline    -> polite fallback + log stop_details; NEVER auto-retry
+  Agent loop:   while r.stop_reason == "tool_use": ...   (NOT "end_turn")
+
+MAX_TOKENS (resume/invoice parser)
+  Claude isn't told the cap; text stops mid-word -> missing } ] -> json.loads crashes.
+  if r.stop_reason == "max_tokens": raise/retry bigger   then json.loads(_text(r))
+
+TOOL_RESULT RECIPE (missed 3x) — answer 4 questions:
+  1 WHO sends it?      our code       -> "role": "user"
+  2 WHAT is it?        a tool result  -> "type": "tool_result"
+  3 WHICH request?     the ticket no. -> "tool_use_id": <id from the tool_use block>
+  4 WHAT's the answer? function output-> "content": "<the result>"
+  history.append({"role": "user", "content": [
+      {"type": "tool_result", "tool_use_id": "toolu_77", "content": "Out for delivery, 10 min"}]})
+  (before it: history.append({"role": "assistant", "content": r.content}))
+
+TOOLS: custom (you write + run the function, loop on tool_use) vs server
+  (web_search etc.: declare a type, Anthropic runs it inside the call, server_tool_use blocks).
+  Demo: 06-agent-construction-with-claude/expense-agent (loop_raw.py + tools.py);
+  web search: 05-multi-agent-architecture/research-crew/crew_graph.py:82.
+
+DOUBTS COVERED
+  LangGraph = skeleton (orchestration), Claude = brain; LangGraph nodes call Claude.
+  Workflow (code picks path) vs agent (model picks path); LangGraph can do both,
+  Agent SDK starts at the agent end. Harness != weights: Agent SDK = Claude Code's
+  harness, runs on your machine via the API. Evals grade outputs (black box).

@@ -1,0 +1,41 @@
+D4 — EVALUATION, TESTING & DEBUGGING — LEARNING PLAN
+Exam weight: 2.6% (smallest)   Topics: 13 Debugging & Error Handling
+Study order: #8 of 8 (see ../STUDY_PATH.txt)
+
+To start any session, tell Claude:   "continue from D4"
+Claude reads this file, finds the first open re-check / revision item / unchecked [ ] chunk,
+and runs the loop.
+
+Method: SAME loop as D2 (../D2/learning_plan.txt section A):
+  read ~5 min (context first, analogy, wrong -> right -> real output, timelines)
+  -> "Any doubts?" pause -> questions -> clarify (re-teach misses from scratch)
+  -> re-check if < 3/4 (skipped = REVISION carry) -> review every 3 chunks -> log.
+Notes per chunk: D4/<chunk>_<topic>.txt
+Size: One README, ~105 lines. Practical; overlaps with 08.8 (errors & retries).
+
+======================================================================
+B. CHUNK MAP  (4 chunks)
+======================================================================
+13 — DEBUGGING & ERROR HANDLING   (13-debugging-and-error-handling/README.md)
+  [ ] 13.1  Where did it break? + integration-layer failures
+  [ ] 13.2  Model-output failures + recovery strategies
+  [ ] 13.3  Evals & testing + the debugging checklist
+  [ ] D4.R  Review round
+  [ ] D4.FINAL  8 mixed D4 questions (~10 min)
+
+======================================================================
+C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
+======================================================================
+13  Given 6 failure logs (429, 400 role error, truncated JSON, wrong tool picked...),
+    sort each into "fix the code" vs "fix the prompt/tools/model".
+
+======================================================================
+D. REVISION ITEMS (carried misses; clear when answered OK in a review)
+======================================================================
+  (none yet)
+
+======================================================================
+E. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------

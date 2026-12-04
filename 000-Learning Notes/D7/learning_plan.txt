@@ -1,0 +1,51 @@
+D7 — SECURITY & SAFETY — LEARNING PLAN
+Exam weight: 8.1%   Topics: 19 AI App Security | 20 Guardrails | 21 Identity & Secrets
+Study order: #6 of 8 (see ../STUDY_PATH.txt)
+
+To start any session, tell Claude:   "continue from D7"
+Claude reads this file, finds the first open re-check / revision item / unchecked [ ] chunk,
+and runs the loop.
+
+Method: SAME loop as D2 (../D2/learning_plan.txt section A):
+  read ~5 min (context first, analogy, wrong -> right -> real output, timelines)
+  -> "Any doubts?" pause -> questions -> clarify (re-teach misses from scratch)
+  -> re-check if < 3/4 (skipped = REVISION carry) -> review every 3 chunks -> log.
+Notes per chunk: D7/<chunk>_<topic>.txt
+Size: READMEs ~80-100 lines. Mostly concepts + scenarios, little code.
+
+======================================================================
+B. CHUNK MAP  (9 chunks)
+======================================================================
+19 — AI APPLICATION SECURITY   (19-ai-application-security/README.md)
+  [ ] 19.1  Prompt injection + the "lethal trifecta"
+  [ ] 19.2  Data leakage & PII + other threats
+  [ ] 19.R  Review round + exam corner
+
+20 — GUARDRAILS & SAFE DEPLOYMENT   (20-guardrails-and-safe-deployment/README.md)
+  [ ] 20.1  Defence in depth (5 layers) + hooks as guardrails
+  [ ] 20.2  Sandboxing + safe deployment practices
+  [ ] 20.R  Review round + exam corner
+
+21 — IDENTITY, SECRETS & KEYS   (21-identity-secrets-key-management/README.md)
+  [ ] 21.1  API key rules + least privilege
+  [ ] 21.2  Console org structure + leak response playbook
+  [ ] 21.R  Review round + exam corner
+  [ ] D7.FINAL  12 mixed D7 questions, exam style (~15 min)
+
+======================================================================
+C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
+======================================================================
+19  For 3 real apps, mark the lethal-trifecta parts and remove one.
+21  Run 21-identity-secrets-key-management/secret-scanner/scan_secrets.py on a test folder
+    with a fake key planted in it.
+
+======================================================================
+D. REVISION ITEMS (carried misses; clear when answered OK in a review)
+======================================================================
+  (none yet)
+
+======================================================================
+E. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------

@@ -1,0 +1,54 @@
+D5 — MODEL SELECTION & OPTIMIZATION — LEARNING PLAN
+Exam weight: 16.8% (2nd biggest)   Topics: 14 LLM Fundamentals | 15 Model Selection | 16 Cost & Tokens
+Study order: #2 of 8 (see ../STUDY_PATH.txt)
+
+To start any session, tell Claude:   "continue from D5"
+Claude reads this file, finds the first open re-check / revision item / unchecked [ ] chunk,
+and runs the loop.
+
+Method: SAME loop as D2 (../D2/learning_plan.txt section A):
+  read ~5 min (context first, analogy, wrong -> right -> real output, timelines)
+  -> "Any doubts?" pause -> questions -> clarify (re-teach misses from scratch)
+  -> re-check if < 3/4 (skipped = REVISION carry) -> review every 3 chunks -> log.
+Notes per chunk: D5/<chunk>_<topic>.txt
+Size: READMEs ~80-120 lines each: lighter than 08. Mostly concepts + some cost maths.
+
+======================================================================
+B. CHUNK MAP  (10 chunks)
+======================================================================
+14 — LLM FUNDAMENTALS   (14-llm-fundamentals/README.md)
+  [ ] 14.1  Tokens + context window
+  [ ] 14.2  How generation works + controlling output
+  [ ] 14.3  Hallucination + the prompting ladder
+  [ ] 14.R  Review round + exam corner
+
+15 — MODEL SELECTION & TRADE-OFFS   (15-model-selection-and-tradeoffs/README.md)
+  [ ] 15.1  The three tiers (Haiku / Sonnet / Opus) + decision flow
+  [ ] 15.2  Patterns (routing, cascades...) + trade-off axes
+  [ ] 15.R  Review round + exam corner
+
+16 — COST & TOKEN MANAGEMENT   (16-cost-and-token-management/README.md)
+  [ ] 16.1  The 8 cost & latency levers
+  [ ] 16.2  Cache checkpointing in practice + cost maths example
+  [ ] 16.3  Watching usage + rate limits & spend controls
+  [ ] 16.R  Review round + exam corner
+  [ ] D5.FINAL  15 mixed D5 questions, exam style (~20 min)
+
+======================================================================
+C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
+======================================================================
+14  Paper exercise: estimate tokens for 3 texts (words x 4/3), then check the context-window maths.
+15  Route 10 real tasks (classify tickets, write a PR, legal review...) to Haiku/Sonnet/Opus + why.
+16  Run 16-cost-and-token-management/cost-calculator/calc.py (local maths, no API):
+    compare a chatbot's monthly bill with / without caching and batches.
+
+======================================================================
+D. REVISION ITEMS (carried misses; clear when answered OK in a review)
+======================================================================
+  (none yet)
+
+======================================================================
+E. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------

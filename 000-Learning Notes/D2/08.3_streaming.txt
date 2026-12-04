@@ -1,0 +1,30 @@
+08.3 — STREAMING (SSE)            (learned 2026-12-04, 3.5/5, 2 items for revision)
+Source: 08-claude-api-mechanics/README.md section 3; demo: 08-claude-api-mechanics/streaming-demo/claude_stream.py
+
+WHY: without streaming the user waits for the WHOLE reply; with it words appear as written.
+     Same total time, feels faster. Also avoids HTTP timeouts on long outputs.
+WHEN: chat UIs / long outputs -> stream.  Background jobs, classification -> no need.
+
+WORDS
+  block = one item in content[] (a text block, a tool_use block...). index = its position.
+  delta = a small new piece added to a block.
+  The stream builds the same content[] you'd get without streaming, piece by piece.
+
+EVENT ORDER
+  message_start (content [], stop_reason null)
+  content_block_start(i) -> content_block_delta(i) x N -> content_block_stop(i)   per block
+  message_delta   <- stop_reason + final output_tokens ARRIVE HERE   (REVISION)
+  message_stop
+
+CODE
+  with client.messages.stream(...) as stream:
+      for piece in stream.text_stream: show(piece)
+      final = stream.get_final_message()   # normal message: stop_reason, usage
+
+TOOL INPUT (REVISION): input_json_delta pieces are INVALID JSON alone.
+  '{"order_id"' + ': "55' + '5"}'  -> buf; json.loads(buf) only at content_block_stop
+  -> {"order_id": "555"}
+
+ERRORS: HTTP 200 is sent at the START (= connected). Overload later arrives as an
+  error event mid-stream; user would see half an answer. Wrap in try/except anthropic.APIError
+  and show "something went wrong, retry".

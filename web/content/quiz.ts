@@ -11,6 +11,7 @@ import { d5 } from "./bank/d5";
 import { d6 } from "./bank/d6";
 import { d7 } from "./bank/d7";
 import { d8 } from "./bank/d8";
+import { hard } from "./bank/hard";
 import type { Bank } from "./bank/types";
 
 export type Level = "easy" | "medium" | "hard";
@@ -30,7 +31,7 @@ export type Question = {
 };
 
 // Developer bank: one file per exam domain, in content/bank/ (rules for writing questions: bank/types.ts).
-const SOURCES: Bank[] = [d34, d2, d5, d1, d6, d8, d7];
+const SOURCES: Bank[] = [d34, d2, d5, d1, d6, d8, d7, hard]; // hard last, so existing ids stay stable
 
 const merged: Bank = {};
 for (const src of SOURCES) for (const [t, list] of Object.entries(src)) (merged[t] ??= []).push(...list);

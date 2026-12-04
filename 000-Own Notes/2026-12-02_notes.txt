@@ -1,0 +1,27 @@
+2nd december notes:
+
+
+Developed a website for certification : https://claude-cert-prep-eta.vercel.app/
+
+Mock quizzes: practice by topic or take a full exam, with questions at 3 difficulty levels.
+Track progress, no account: mark topics as done and your progress is saved in your browser. No sign-up or sign-in.
+Deep-dive content: notes for every topic, links to more resources, and architecture coverage that goes past the exam syllabus.
+Playground: make real Claude calls with your own API key, designed to use as few calls as possible.
+
+
+note : website is complete , but still learning features one by one,  moslty theory + implementing stuff wherever needed
+
+
+other topics learnt : 
+
+
+real time vs batch api
+semi strcutrred json
+version control systems (git) and services(github/gitlab...)
+code review, "/simplify" , code structure surfaces
+code boundaries, session hygine,Pluggins, claude.md
+
+
+
+
+

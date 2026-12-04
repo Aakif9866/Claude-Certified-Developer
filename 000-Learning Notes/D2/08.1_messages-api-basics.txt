@@ -1,0 +1,112 @@
+08.1 — MESSAGES API BASICS            (learned 2026-12-04, status: re-check pending)
+Source: 08-claude-api-mechanics/README.md section 1
+
+RULES TO REMEMBER
+  1. Required fields: model, max_tokens, messages.
+  2. API is STATELESS. Memory = your code re-sends the whole history every call.
+     Cost: input tokens grow every turn. Caching makes it cheaper, it does NOT add memory.
+  3. system is a TOP-LEVEL parameter, never a role.
+  4. Only 2 roles: user, assistant. They alternate. Anything else -> 400 error.
+  5. resp.content is a LIST of blocks. Never trust content[0].text.
+  6. Tool results go back in a USER message as a tool_result block (no "tool" role).
+
+
+1) SMALLEST CALL
+----------------
+resp = client.messages.create(
+    model="claude-haiku-5-5",     # required
+    max_tokens=100,               # required
+    messages=[{"role": "user", "content": "Say hi in 3 words"}],   # required
+)
+
+Response:
+{
+  "id": "msg_01ABC", "role": "assistant",
+  "content": [ {"type": "text", "text": "Hello there, friend!"} ],
+  "stop_reason": "end_turn",
+  "usage": {"input_tokens": 13, "output_tokens": 6}
+}
+
+
+2) NO MEMORY — keep the list yourself
+-------------------------------------
+history = []
+history.append({"role": "user", "content": "My name is Aakif"})
+r1 = client.messages.create(model=..., max_tokens=100, messages=history)
+history.append({"role": "assistant", "content": r1.content[0].text})
+history.append({"role": "user", "content": "What is my name?"})
+r2 = client.messages.create(model=..., max_tokens=100, messages=history)   # knows "Aakif"
+
+Call 2 sends all 3 messages: user -> assistant -> user.
+
+
+3) WHERE THE SYSTEM PROMPT GOES
+-------------------------------
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 100,
+  "system": "You are a pirate.",        <- HERE, next to model
+  "messages": [ {"role": "user", "content": "Hi"} ]
+}
+
+WRONG: {"role": "system", ...} inside messages -> 400 error.
+(OpenAI uses a system role; Anthropic does not. Classic exam trap.)
+
+
+4) WHY content[0].text BREAKS WITH TOOLS
+----------------------------------------
+"content": [
+  {"type": "text",     "text": "Let me check that."},
+  {"type": "tool_use", "id": "toolu_01X", "name": "get_weather", "input": {"city": "Paris"}}
+]
+Sometimes ONLY the tool_use block comes back -> content[0] has no .text -> AttributeError.
+
+SAFE:  text = "".join(b.text for b in resp.content if b.type == "text")
+(same as _text() in 08-claude-api-mechanics/api-lab/lab.py)
+
+
+5) SENDING A TOOL RESULT BACK
+-----------------------------
+history = [
+  {"role": "user",      "content": "Weather in Paris?"},
+  {"role": "assistant", "content": resp.content},          # includes the tool_use block
+  {"role": "user",      "content": [
+      {"type": "tool_result", "tool_use_id": "toolu_01X", "content": "18°C, sunny"}
+  ]},
+]
+tool_use_id must match the id from the tool_use block.
+
+
+6) ONLY 2 ROLES — multiple people / agents
+------------------------------------------
+Two humans: both are "user", put the name in the content.
+  {"role": "user", "content": "Aakif: Let's meet Monday."}
+  {"role": "user", "content": "Ravi: I prefer Tuesday."}   (consecutive same-role = merged into one turn)
+
+Two agents: each agent = a SEPARATE API call with its own system prompt.
+Agent A's output goes into agent B's call as USER content.
+
+Role = which side is talking. WHO is talking goes inside the content.
+
+
+7) LANGGRAPH MEMORY = SAME THING, AUTOMATED
+-------------------------------------------
+app = graph.compile(checkpointer=MemorySaver())
+cfg = {"configurable": {"thread_id": "user-1"}}
+app.invoke({"messages": [("user", "My name is Aakif")]}, cfg)
+app.invoke({"messages": [("user", "What is my name?")]}, cfg)
+
+Verified (free run, fake model): model received 1 -> 3 -> 5 messages.
+-> Claude still gets the FULL history each call; same token cost.
+Use LangGraph when you need: many users (thread_id), surviving restarts
+(SqliteSaver/PostgresSaver), multi-step flows. For a simple 1-user bot, a list is enough.
+
+Exam: "how does Claude remember previous turns?" -> the CLIENT re-sends the history.
+
+
+RE-CHECK QUESTIONS (still to answer)
+------------------------------------
+Q1. Fix: messages=[{"role":"system","content":"Answer in French."},{"role":"user","content":"Hello"}]
+Q2. content = [{"type":"tool_use",...}] -> what does resp.content[0].text do? Write the safe line.
+Q3. Tool returned "25°C" for toolu_9. Write the message to append (role, block type, id).
+Q4. Turn 10 of a chat: does the call send only message 10 or all? Effect on input_tokens?

@@ -1,0 +1,113 @@
+D2 — APPLICATIONS & INTEGRATION — LEARNING PLAN
+Started: 2026-12-04
+Exam weight: 33.1%  (biggest domain)
+Topics: 08 Claude API Mechanics | 09 SWE Foundations | 10 Claude App Design | 11 Configuration Management
+
+To start any session, tell Claude:   "continue from D2"   (or "D2 loop: next chunk")
+Claude reads this file, finds the first unchecked [ ] chunk, and runs the loop.
+
+
+======================================================================
+A. HOW TO LEARN (the base method)
+======================================================================
+
+The loop, once per chunk (~10-15 min total):
+
+  1. READ    Claude gives one chunk: ~5 min of reading, taken from that topic's README,
+             plus "why the exam cares" (the trap or decision it tests).
+             EVERY idea gets a tiny from-scratch example: wrong code -> right code
+             -> the actual JSON that comes back, tied to a REAL app scenario
+             (chatbot, support bot, doc pipeline...). No vague one-liners.
+             Questions only on what the examples showed (stay inside the chunk).
+  2. ASK     Claude asks 3-4+ questions:
+               - 1 recall       (what is X / what does Y return)
+               - 1-2 scenario   (a team wants..., which do you pick and why)
+               - 1 trap         (looks right, is wrong; the classic exam distractor)
+  3. ANSWER  I answer in my own words. No peeking at the README.
+  4. CORRECT Claude marks each answer  OK / PARTIAL / WRONG, explains the miss,
+             and gives a one-line rule to remember.
+  5. RECHECK Score below 3/4 -> one more question on the miss before moving on.
+  6. REVIEW  Every 3 chunks -> 5 mixed questions from earlier chunks (spaced repetition).
+  7. BUILD   End of each topic -> the hands-on task in section C,
+             then 1-line takeaway into that README's "My Notes" section.
+
+Rules for me:
+  - Answer even if unsure. A wrong guess teaches more than "I don't know".
+  - Say the WHY, not just the pick. The exam's distractors are all "plausible picks".
+  - After each chunk, tick [x] and add a line to the progress log (section D).
+
+
+======================================================================
+B. CHUNK MAP  (20 chunks)
+======================================================================
+
+08 — CLAUDE API MECHANICS   (08-claude-api-mechanics/README.md)
+  [ ] 08.1  Messages API basics (roles, system, max_tokens, content blocks)
+  [ ] 08.2  stop_reason: end_turn / max_tokens / tool_use / stop_sequence / refusal
+  [ ] 08.3  Streaming (SSE events, when to stream)
+  [ ] 08.4  Vision & documents (images, PDFs, base64 vs URL)
+  [ ] 08.5  Thinking (current API, budgets, when it helps)
+  [ ] 08.6  Prompt caching (cache_control, usage fields, what breaks the cache)
+  [ ] 08.7  Message Batches API (50% cost, async, when NOT to use)
+  [ ] 08.8  Errors & retries + where Claude runs (API / Bedrock / Vertex)
+  [ ] 08.R  Review round + README exam corner (parts 1 & 2)
+
+09 — SOFTWARE ENGINEERING FOUNDATIONS   (09-software-engineering-foundations/README.md)
+  [ ] 09.1  REST + JSON basics
+  [ ] 09.2  Async & concurrency
+  [ ] 09.3  SDKs
+  [ ] 09.4  Version control & code review for AI apps + requirements -> design
+  [ ] 09.R  Review round + exam corner
+
+10 — CLAUDE APPLICATION DESIGN   (10-claude-application-design/README.md)
+  [ ] 10.1  Reference architecture
+  [ ] 10.2  Key design rules
+  [ ] 10.3  Picking the interface (API vs Agent SDK vs Claude Code vs ...)
+  [ ] 10.4  Common app shapes + WebSocket relay sketch
+  [ ] 10.R  Review round + exam corner
+
+11 — CONFIGURATION MANAGEMENT   (11-configuration-management/README.md)
+  [ ] 11.1  App configuration (env vars, one place to change)
+  [ ] 11.2  CLAUDE.md: levels STACK (all loaded)
+  [ ] 11.3  settings.json: levels OVERRIDE (higher wins)
+  [ ] 11.4  MCP config + plugins + "which file for which job"
+  [ ] 11.R  Review round + exam corner
+
+  [ ] D2.FINAL  20 mixed D2 questions, exam style, timed (~25 min)
+
+
+======================================================================
+C. IMPLEMENTATION (hands-on, one per topic)
+======================================================================
+Budget: ~$4 API credit left. Everything below is FREE / local.
+Live Claude calls only if I explicitly say so.
+
+08  Trace, don't run:  08-claude-api-mechanics/api-lab/lab.py
+    For each chunk, open the matching function, PREDICT its output
+    (stop_reason branch, cache usage fields, batch status flow), then check
+    the README's recorded output.
+
+09  Tiny async script (no API):
+    asyncio.gather over 5 fake "Claude calls"; one randomly raises a fake 429;
+    retry it with exponential backoff + jitter. Print total time vs sequential.
+
+10  WebSocket relay (no API):
+    Run the FastAPI relay sketch from the 10 README, but swap Claude for a fake
+    generator that yields words with a small sleep. Connect from the browser console.
+
+11  Config set for a toy project:
+    Write CLAUDE.md + .claude/settings.json + .mcp.json for an imaginary repo.
+    Then answer: which level wins for settings? which CLAUDE.md files load?
+    where do secrets go (and where they must NOT)?
+
+
+======================================================================
+D. PROGRESS LOG
+======================================================================
+date        | chunk | score | weak spots / rule to remember
+------------|-------|-------|---------------------------------------------
+2026-12-04  | 08.1  | 1.5/5 | IN PROGRESS. Read done + extras (system prompt placement,
+            |       |       | LangGraph memory = same full history, only user/assistant roles).
+            |       |       | Missed: system is top-level not a role; content[] is a list
+            |       |       | (loop on type=="text"); tool_result goes in a USER message.
+            |       |       | NEXT: answer the 4 re-check questions, then tick 08.1.

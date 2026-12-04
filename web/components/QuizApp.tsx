@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOMAINS, TOPICS, getTopic } from "@/content";
-import { ARCH_TOPICS, getArchTopic } from "@/content/architect";
+import { ARCH_DOMAINS, ARCH_DOMAIN_OF, ARCH_TOPICS, getArchTopic } from "@/content/architect";
 import { ARCH_QUESTIONS, LEVELS, QUESTIONS, type Course, type Level, type Question } from "@/content/quiz";
 import { useQuizRuns, type QuizRun } from "@/lib/store";
 
-type Item = { q: Question; order: number[] }; // order = shuffled indexes into q.options (0 is correct)
+type Item = { q: Question; order: number[] }; // order = shuffled indexes into q.options (indexes < q.pick are correct)
 type Mode = "topic" | "domain" | "mixed" | "mock" | "retry";
 
 const shuffle = <T,>(a: T[]) => {
@@ -20,10 +20,26 @@ const shuffle = <T,>(a: T[]) => {
   return b;
 };
 const PASS = 0.72; // 720/1000
+// All-or-nothing, like the exam: exactly the `pick` correct options and nothing else.
+const isRight = (q: Question, a: number[] | undefined) => !!a && a.length === q.pick && a.every((i) => i < q.pick);
+const toItems = (qs: Question[]): Item[] => qs.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)) }));
+
+// Mock exam: questions per domain follow the official weights (largest remainder), backfilled if a pool runs short.
+function weightedPick(bank: Question[], total: number, domains: { id: string; weight: number }[], domainOfQ: (q: Question) => string) {
+  const sum = domains.reduce((a, d) => a + d.weight, 0);
+  const raw = domains.map((d) => ({ id: d.id, exact: (d.weight / sum) * total }));
+  const quota = new Map(raw.map((d) => [d.id, Math.floor(d.exact)]));
+  let left = total - [...quota.values()].reduce((a, b) => a + b, 0);
+  for (const d of [...raw].sort((a, b) => (b.exact % 1) - (a.exact % 1))) if (left-- > 0) quota.set(d.id, quota.get(d.id)! + 1);
+  const shuffled = shuffle(bank);
+  const picked = domains.flatMap((d) => shuffled.filter((q) => domainOfQ(q) === d.id).slice(0, quota.get(d.id)));
+  const rest = shuffled.filter((q) => !picked.includes(q));
+  return shuffle([...picked, ...rest.slice(0, total - picked.length)]);
+}
 const LEVEL_HUE: Record<Level, string> = { easy: "var(--c-sage)", medium: "var(--c-amber)", hard: "var(--c-terra)" };
 const COURSE = {
-  developer: { bank: QUESTIONS, topics: TOPICS, find: getTopic, base: "/topics", mock: 53 },
-  architect: { bank: ARCH_QUESTIONS, topics: ARCH_TOPICS, find: getArchTopic, base: "/architect", mock: 60 },
+  developer: { bank: QUESTIONS, topics: TOPICS, find: getTopic, base: "/topics", mock: 53, domains: DOMAINS, domainOfQ: (q: Question) => domainOf(q.topic) },
+  architect: { bank: ARCH_QUESTIONS, topics: ARCH_TOPICS, find: getArchTopic, base: "/architect", mock: 60, domains: ARCH_DOMAINS, domainOfQ: (q: Question) => ARCH_DOMAIN_OF[q.topic] ?? "" },
 };
 const domainOf = (slug: string) => getTopic(slug)?.domain.slice(0, 2) ?? "";
 
@@ -66,7 +82,7 @@ export default function QuizApp() {
   const [domain, setDomain] = useState("D2");
   const [level, setLevel] = useState<Level | "all">("all");
   const [items, setItems] = useState<Item[] | null>(null);
-  const [answers, setAnswers] = useState<(number | null)[]>([]);
+  const [answers, setAnswers] = useState<number[][]>([]);
   const [pos, setPos] = useState(0);
   const [finished, setFinished] = useState(false);
   const [deadline, setDeadline] = useState<number | null>(null);
@@ -89,9 +105,9 @@ export default function QuizApp() {
   };
 
   const start = () => {
-    const picked = shuffle(pool).slice(0, mode === "mixed" ? 20 : mode === "mock" ? C.mock : pool.length);
-    setItems(picked.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)) })));
-    setAnswers(picked.map(() => null));
+    const picked = mode === "mock" ? weightedPick(pool, C.mock, C.domains, C.domainOfQ) : shuffle(pool).slice(0, mode === "mixed" ? 20 : pool.length);
+    setItems(toItems(picked));
+    setAnswers(picked.map(() => []));
     setPos(0);
     setFinished(false);
     setDeadline(mode === "mock" ? Date.now() + 120 * 60_000 : null);
@@ -105,7 +121,7 @@ export default function QuizApp() {
     const wrong: string[] = [];
     let score = 0;
     items.forEach((it, i) => {
-      const ok = answers[i] === 0;
+      const ok = isRight(it.q, answers[i]);
       if (ok) score++;
       else wrong.push(it.q.id);
       const [c, n] = perTopic[it.q.topic] ?? [0, 0];
@@ -134,22 +150,25 @@ export default function QuizApp() {
 
   const reveal = mode !== "mock"; // the real exam gives no feedback, so the mock doesn't either
   const cur = items?.[pos];
-  const chosen = answers[pos];
-  const answered = chosen !== null && chosen !== undefined;
+  const chosen = answers[pos] ?? [];
+  const pick = cur?.q.pick ?? 1;
+  const answered = chosen.length === pick;
 
+  // Single answer: replace. Multiple response: toggle, up to `pick` selections.
   const choose = (optIdx: number) => {
     if (finished || (reveal && answered)) return;
-    setAnswers((a) => a.map((v, i) => (i === pos ? optIdx : v)));
+    const nextSel = pick === 1 ? [optIdx] : chosen.includes(optIdx) ? chosen.filter((x) => x !== optIdx) : chosen.length < pick ? [...chosen, optIdx] : chosen;
+    setAnswers((a) => a.map((v, i) => (i === pos ? nextSel : v)));
   };
   const next = () => (items && pos < items.length - 1 ? setPos(pos + 1) : finish());
 
-  // Keyboard: 1–4 pick, Enter / → next, ← back
+  // Keyboard: 1–5 pick, Enter / → next, ← back
   useEffect(() => {
     if (!items || finished) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const n = Number(e.key);
-      if (n >= 1 && n <= 4 && cur) {
+      if (cur && n >= 1 && n <= cur.order.length) {
         e.preventDefault();
         choose(cur.order[n - 1]);
       } else if ((e.key === "Enter" || e.key === "ArrowRight") && answered) {
@@ -255,7 +274,7 @@ export default function QuizApp() {
           <button type="button" className="btn btn-primary" onClick={start} disabled={!pool.length}>
             Start · {count} questions
           </button>
-          <p className="label">Keys: 1–4 to answer · Enter for next</p>
+          <p className="label">Keys: 1–5 to answer · Enter for next</p>
         </div>
       </div>
     );
@@ -263,20 +282,20 @@ export default function QuizApp() {
 
   // ── Results ────────────────────────────────────────────────────────────
   if (finished) {
-    const score = answers.filter((a) => a === 0).length;
+    const score = items.filter((it, i) => isRight(it.q, answers[i])).length;
     const pct = score / items.length;
     const passed = pct >= PASS;
-    const wrongItems = items.map((it, i) => ({ it, a: answers[i] })).filter((x) => x.a !== 0);
+    const wrongItems = items.map((it, i) => ({ it, a: answers[i] ?? [] })).filter((x) => !isRight(x.it.q, x.a));
     const byLevel = LEVELS.map((l) => {
       const idx = items.map((it, i) => (it.q.level === l ? i : -1)).filter((i) => i >= 0);
-      return { l, n: idx.length, c: idx.filter((i) => answers[i] === 0).length };
+      return { l, n: idx.length, c: idx.filter((i) => isRight(items[i].q, answers[i])).length };
     }).filter((x) => x.n > 0);
     // correct/asked per topic, weakest first
     const topicMap: Record<string, { c: number; n: number }> = {};
     items.forEach((it, i) => {
       const e = (topicMap[it.q.topic] ??= { c: 0, n: 0 });
       e.n++;
-      if (answers[i] === 0) e.c++;
+      if (isRight(it.q, answers[i])) e.c++;
     });
     const byTopic = Object.entries(topicMap)
       .map(([slug, v]) => ({ slug, ...v }))
@@ -302,8 +321,8 @@ export default function QuizApp() {
                 className="btn btn-primary"
                 onClick={() => {
                   const qs = wrongItems.map((w) => w.it.q);
-                  setItems(qs.map((q) => ({ q, order: shuffle(q.options.map((_, i) => i)) })));
-                  setAnswers(qs.map(() => null));
+                  setItems(toItems(qs));
+                  setAnswers(qs.map(() => []));
                   setPos(0);
                   setFinished(false);
                   setDeadline(null);
@@ -351,8 +370,8 @@ export default function QuizApp() {
                     <p className="font-medium">{it.q.q}</p>
                     <LevelChip level={it.q.level} />
                   </div>
-                  <p className="text-sm rounded-md bg-bad-soft px-3 py-2">{a === null || a === undefined ? "✕ Not answered" : `✕ You chose: ${it.q.options[a]}`}</p>
-                  <p className="text-sm rounded-md bg-ok-soft px-3 py-2">✓ {it.q.options[0]}</p>
+                  <p className="text-sm rounded-md bg-bad-soft px-3 py-2">{a.length === 0 ? "✕ Not answered" : `✕ You chose: ${a.map((x) => it.q.options[x]).join(" + ")}`}</p>
+                  <p className="text-sm rounded-md bg-ok-soft px-3 py-2">✓ {it.q.options.slice(0, it.q.pick).join(" + ")}</p>
                   <p className="text-sm text-muted">{it.q.why}</p>
                   <Link href={`${C.base}/${it.q.topic}`} className="prose-link label">
                     Read: {C.find(it.q.topic)?.title} →
@@ -402,7 +421,7 @@ export default function QuizApp() {
           </summary>
           <ol className="mt-4 divide-y divide-line">
             {items.map((it, i) => {
-              const ok = answers[i] === 0;
+              const ok = isRight(it.q, answers[i]);
               return (
                 <li key={it.q.id} className="py-3 grid grid-cols-[2rem_1.5rem_1fr] sm:grid-cols-[2rem_1.5rem_1fr_auto] gap-x-3 gap-y-1 items-start text-sm">
                   <span className="text-muted tabular-nums">{i + 1}</span>
@@ -426,7 +445,7 @@ export default function QuizApp() {
   }
 
   // ── Running ────────────────────────────────────────────────────────────
-  const doneCount = answers.filter((a) => a !== null).length;
+  const doneCount = items.filter((it, i) => (answers[i]?.length ?? 0) === it.q.pick).length;
   return (
     <div className="max-w-3xl">
       <div className="flex items-center justify-between gap-4 mb-3">
@@ -445,15 +464,18 @@ export default function QuizApp() {
 
       {/* Like the real exam: no topic or difficulty hints while answering. They appear in the results. */}
       <div key={cur!.q.id} className="slide-in">
-        <h2 className="text-xl sm:text-2xl font-medium leading-snug">{cur!.q.q}</h2>
+        <h2 className="text-xl sm:text-2xl font-medium leading-snug">
+          {cur!.q.q}
+          {pick > 1 && <span className="ml-2 text-base text-accent font-normal whitespace-nowrap">(Choose {pick})</span>}
+        </h2>
 
-        <div className="mt-6 space-y-3" role="radiogroup" aria-label="Answers">
+        <div className="mt-6 space-y-3" role={pick > 1 ? "group" : "radiogroup"} aria-label="Answers">
           {cur!.order.map((optIdx, i) => {
-            const isChosen = chosen === optIdx;
-            const isRight = optIdx === 0;
+            const isChosen = chosen.includes(optIdx);
+            const isCorrect = optIdx < pick;
             let style = "hover:border-accent hover:translate-x-1";
             if (reveal && answered) {
-              if (isRight) style = "!border-ok bg-ok-soft";
+              if (isCorrect) style = "!border-ok bg-ok-soft";
               else if (isChosen) style = "!border-bad bg-bad-soft";
               else style = "opacity-60";
             } else if (isChosen) style = "!border-accent bg-accent-soft";
@@ -461,15 +483,15 @@ export default function QuizApp() {
               <button
                 key={optIdx}
                 type="button"
-                role="radio"
+                role={pick > 1 ? "checkbox" : "radio"}
                 aria-checked={isChosen}
                 onClick={() => choose(optIdx)}
                 className={`w-full text-left rounded-lg border border-line p-4 flex gap-4 items-start transition-all duration-200 ${style}`}
               >
                 <span className="font-mono text-xs text-muted border border-line rounded px-1.5 py-0.5 mt-0.5">{i + 1}</span>
                 <span className="flex-1">{cur!.q.options[optIdx]}</span>
-                {reveal && answered && isRight && <span className="text-ok" aria-label="Correct">✓</span>}
-                {reveal && answered && isChosen && !isRight && <span className="text-bad" aria-label="Wrong">✕</span>}
+                {reveal && answered && isCorrect && <span className="text-ok" aria-label="Correct">✓</span>}
+                {reveal && answered && isChosen && !isCorrect && <span className="text-bad" aria-label="Wrong">✕</span>}
               </button>
             );
           })}
@@ -477,7 +499,7 @@ export default function QuizApp() {
 
         {reveal && answered && (
           <div className="mt-6 card p-5 pop" aria-live="polite">
-            <p className={`font-medium ${chosen === 0 ? "text-ok" : "text-bad"}`}>{chosen === 0 ? "Correct." : "Not quite."}</p>
+            <p className={`font-medium ${isRight(cur!.q, chosen) ? "text-ok" : "text-bad"}`}>{isRight(cur!.q, chosen) ? "Correct." : "Not quite."}</p>
             <p className="mt-1 text-muted">{cur!.q.why}</p>
           </div>
         )}

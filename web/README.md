@@ -1,6 +1,6 @@
 # CCDV Zero to Hero (personal study site)
 
-A local website for the Claude Certified Developer course. It has all 24 topics in learning order, each starting with the architecture decision behind it. It also has a 148-question MCQ quiz, a progress tracker and a small API playground. Light and dark themes are both available.
+A local website for the Claude Certified Developer course. It has all 24 topics in learning order, each starting with the architecture decision behind it. It also has an exam-style quiz (338 Developer + 142 Architect questions, including "Choose 2/3" multiple-response, and a 53-question mock weighted by exam domain), a progress tracker and a small API playground. Light and dark themes are both available.
 
 ## Run it
 
@@ -18,7 +18,9 @@ The site has to run as a Next.js server, not as a static export, because the Pla
 |---|---|
 | `content/topics-a.ts`, `topics-b.ts`, `topics-c.ts` | Topic text: architect's view, easy points, example, diagram, code, apps, alternatives, traps, sources |
 | `content/index.ts` | The 0 → hero order (9 layers), domain weights, the 5 principles |
-| `content/quiz.ts` | All 148 questions. `options[0]` is the correct answer; the quiz shuffles them |
+| `content/bank/*.ts` | Quiz questions, one file per exam domain (`arch-*.ts` for the Architect course). Writing rules are in `bank/types.ts`: the first `pick` options are correct, and every `why` explains each wrong option |
+| `content/quiz.ts` | Merges the banks into `QUESTIONS` / `ARCH_QUESTIONS` |
+| `scripts/check-quiz.ts` | Bank self-check: `npx jiti scripts/check-quiz.ts` (ids, option counts, explanation length, filler distractors, stale API claims, mock-exam quotas) |
 | `content/sources.ts` | Doc links (all checked to resolve on 2 Dec 2026) |
 | `app/api/claude/route.ts` | The only server code: guarded proxy to the Claude API for the Playground |
 | `lib/store.ts` | localStorage/sessionStorage via `useSyncExternalStore` |

@@ -628,6 +628,21 @@ export const ARCH_DOMAINS = [
   { id: "A5", hue: "rose", name: "Context Management & Reliability", weight: 15 },
 ];
 
+// Primary exam domain per topic, used to weight the mock exam. setup / scenarios-exam-traps are cross-domain filler.
+export const ARCH_DOMAIN_OF: Record<string, string> = {
+  "agentic-loop": "A1",
+  "multi-agent-orchestration": "A1",
+  "advanced-agent-patterns": "A1",
+  "claude-code-config": "A2",
+  "skills-subagents-hooks": "A2",
+  "ci-cd": "A2",
+  "tools-structured-output": "A3",
+  "reliability-eval": "A3",
+  "mcp-integration": "A4",
+  "sessions-context": "A5",
+  "scaling-context": "A5",
+};
+
 export const ARCH_SCENARIOS = [
   "Customer support resolution agent",
   "Code generation with Claude Code",

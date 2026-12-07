@@ -50,10 +50,10 @@ B. CHUNK MAP  (20 chunks)
   [x] 08.2  stop_reason: end_turn / max_tokens / tool_use / stop_sequence / refusal
   [x] 08.3  Streaming (SSE events, when to stream)
   [x] 08.4  Vision & documents (images, PDFs, base64 vs URL)
-  [ ] 08.5  Thinking (current API, budgets, when it helps)
-  [ ] 08.6  Prompt caching (cache_control, usage fields, what breaks the cache)
-  [ ] 08.7  Message Batches API (50% cost, async, when NOT to use)
-  [ ] 08.8  Errors & retries + where Claude runs (API / Bedrock / Vertex)
+  [x] 08.5  Thinking (current API, budgets, when it helps)
+  [x] 08.6  Prompt caching (cache_control, usage fields, what breaks the cache)
+  [x] 08.7  Message Batches API (50% cost, async, when NOT to use)
+  [x] 08.8  Errors & retries + where Claude runs (API / Bedrock / Vertex)
   [ ] 08.R  Review round + README exam corner (parts 1 & 2)
 
 09 — SOFTWARE ENGINEERING FOUNDATIONS   (09-software-engineering-foundations/README.md)
@@ -148,3 +148,36 @@ date        | chunk | score | weak spots / rule to remember
             |       |       | '{"city"' + ': "Pune"}', parse at which event | R4 PNG sent as
             |       |       | image/jpeg, fix | R5 max_tokens + json.loads crash, check + fix.
             |       |       | THEN 08.5 Thinking.
+2026-12-07  | R1    | skip  | User chose REVISION-ONLY: R1-R5 above stay as self-revision items
+            |       |       | (not re-asked). Moved on to 08.5.
+2026-12-07  | 08.5  | 3.5/5 | Q3 Q5 OK. Q1 PARTIAL (thinking is an OBJECT {"type":"adaptive"};
+            |       |       | effort goes in output_config={"effort":"high"}). Q4 PARTIAL (missed:
+            |       |       | old style needs budget_tokens < max_tokens). Q2c WRONG (fix is NOT
+            |       |       | display=summarized; send the thinking block back UNCHANGED in tool loops).
+            |       |       | REVISION: param shape | budget < max_tokens | pass thinking back unchanged.
+            |       |       | Re-check offered (toolu_09 "Refund approved"). User skipped re-check.
+2026-12-07  | 08.6  | 2.25/5| Q4 OK (5-min TTL -> ttl 1h). Q1 PARTIAL (missed write ~1.25x).
+            |       |       | Q2 WRONG (timestamp/user name BEFORE breakpoint -> prefix differs every
+            |       |       | call; move to user msg). Q3 WRONG (600 tokens < minimum -> no cache, NO error).
+            |       |       | Q5 PARTIAL (expiry costs money, never memory: context is resent anyway).
+            |       |       | REVISION: write 1.25x | changing text after breakpoint | min size, no error |
+            |       |       | cache != context. Re-check: recipe bot Season vs datetime.now().
+            |       |       | NEXT: 08.7 Batches, then review round on 08.5-08.7.
+2026-12-07  | 08.7  | 3.5/5 | Q2 Q4 OK. Q1c PARTIAL (results: succeeded/errored/canceled/expired,
+            |       |       | no "completed"; "ended" = whole batch). Q3 PARTIAL (no fix: custom_id=product.id,
+            |       |       | save by custom_id, never zip). Q5 PARTIAL (resubmit = pay twice + duplicates; poll).
+            |       |       | Doubt: batches = any single-turn Messages request (PDF, vision, JSON); no tool loops.
+            |       |       | NEXT: review round R2 (08.5-08.7), then 08.8.
+2026-12-07  | R2    | skip  | REVISION-ONLY (asked, not answered): R1 adaptive+effort params on opus |
+            |       |       | R2 thinking block back unchanged with toolu_12 | R3 repo/branch before
+            |       |       | cached 20K prompt -> move after marker | R4 batch 50% + cache read stack
+            |       |       | (cache_control on shared system prompt) | R5 news summary on open = normal call.
+2026-12-07  | 08.8  | 4.25/5| Q1 Q5 OK. Q3 OK (say fix: RateLimitError ABOVE APIStatusError; `as e`).
+            |       |       | Q2 PARTIAL (missed exponential backoff 1-2-4-8s + attempt cap; jitter alone
+            |       |       | isn't backoff). Q4 PARTIAL (didn't say: 404 -> DON'T retry; check prod config).
+            |       |       | REVISION: backoff+jitter+cap+fallback | 404 = no retry.
+            |       |       | NEXT: 08.R review round + README exam corner.
+2026-12-07  | 08.R  |  -    | PAUSED. Part A read (prefill rejected -> 400 | structured outputs
+            |       |       | output_config.format json_schema + enum, still check max_tokens | max_tokens =
+            |       |       | hard cap model doesn't know | count_tokens counts all, free | citations).
+            |       |       | ON RESUME: part B = 8 mixed exam questions 08.1-08.8. User moved to D7 today.

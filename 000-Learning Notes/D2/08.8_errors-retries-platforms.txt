@@ -1,0 +1,49 @@
+08.8 — ERRORS & RETRIES + WHERE CLAUDE RUNS   (learned 2026-12-07, 4.25/5)
+Source: 08-claude-api-mechanics/README.md sections 8-9; lab: api-lab/lab.py errors()
+
+TWO GROUPS
+  Your request is wrong (4xx except 429) -> same error every time -> DON'T retry, FIX
+  Temporary (429, 5xx, network)          -> may work later        -> RETRY with waiting
+
+CODES
+  400 invalid_request  -> fix request (empty messages, budget_tokens on new model)
+  401/403 auth/perm    -> fix key / access
+  404 not_found        -> usually WRONG MODEL ID. Don't retry; check prod config/env var   (REVISION)
+  413 too large        -> shrink input
+  429 rate_limit       -> retry, honour retry-after header
+  500 api_error        -> retry, backoff
+  529 overloaded       -> retry, backoff + FALLBACK MODEL
+  no response          -> retry, backoff
+
+RETRY STRATEGY                                                            (REVISION)
+  exponential backoff (1s -> 2s -> 4s -> 8s, doubling)
+  + jitter (small random extra so clients don't retry together)
+  + cap attempts (e.g. 5, then show error)
+  + 429: wait retry-after | 529 persisting: fallback model
+  SDK auto-retries 429/5xx/connection 2x by default: Anthropic(max_retries=5); 0 = off
+  WRONG: while True: try ... except Exception: pass  (instant, forever, retries 400s)
+
+CATCH MOST SPECIFIC FIRST (children before parent APIStatusError)
+  NotFoundError -> AuthenticationError -> BadRequestError -> RateLimitError
+  -> APIStatusError -> APIConnectionError
+  except anthropic.RateLimitError as e:  time.sleep(int(e.response.headers["retry-after"]))
+
+RATE LIMITS (per org/workspace): RPM, ITPM, OTPM -> exceed any = 429
+  cached reads usually don't count toward ITPM
+  count_tokens endpoint is FREE
+  stop_reason "refusal" is not an error; don't blindly retry
+
+WHERE CLAUDE RUNS (same models)
+  Direct API         newest features FIRST
+  Amazon Bedrock     AWS billing/IAM/VPC/region; model IDs get "anthropic." prefix
+  Google Vertex      GCP auth, no Anthropic key
+  Microsoft Foundry  Azure
+  Differences: auth, model-ID format, regions, feature timing
+  Hospital on AWS + data residency + IAM only -> Bedrock (downside: features arrive later)
+
+QUESTIONS (my result)
+  Q1 retry or fix: 400 401 404 429 500 529           OK
+  Q2 529 + while True instant retry                  PARTIAL (missed backoff + cap)
+  Q3 APIStatusError caught before RateLimitError     OK (fix: reorder, `as e`)
+  Q4 404 on server, works on laptop                  PARTIAL (no retry; config differs)
+  Q5 hospital on AWS                                 OK (Bedrock)

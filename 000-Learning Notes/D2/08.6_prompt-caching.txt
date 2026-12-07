@@ -1,0 +1,43 @@
+08.6 — PROMPT CACHING                (learned 2026-12-07, 2.25/5, items for revision)
+Source: 08-claude-api-mechanics/README.md section 6; lab: api-lab/lab.py caching()
+
+WHY
+  Claude remembers nothing between calls -> every call resends tools + system + chat.
+  Caching keeps the processed START (prefix) for a while; same start next call = cheap reuse.
+
+RULES
+  Turn on: put a marker on the LAST block of the fixed part:
+     {"type": "text", "text": contract, "cache_control": {"type": "ephemeral"}}
+  Only one type ("ephemeral"). Option: "ttl": "1h" (default 5 min, reset on each hit)
+  Order checked: tools -> system -> messages. Must match CHARACTER FOR CHARACTER up to the marker.
+  Cost: write ~1.25x (5 min) / ~2x (1 h)                                   (REVISION)
+        read ~0.1x (a 90% saving)
+  Proof it worked: usage.cache_read_input_tokens > 0
+  Max 4 breakpoints per request.
+  Minimum prefix ~1K-4K tokens (model-dependent). Below it: NOT cached, NO error.  (REVISION)
+  Stacks with Batches (08.7). Files API saves re-uploading; CACHING saves tokens.
+
+TIMELINE (40K contract, question changes)
+  call 1 [contract][Q1] -> not cached -> WRITE  (cache_creation 40272, read 0)
+  call 2 [contract][Q2] -> same start  -> READ   (creation 0, read 40272)
+  call 3 [Time: 10:42 + contract][Q3] -> start differs -> WRITE again (broken)
+
+WHAT BREAKS IT
+  Changing text BEFORE the marker (date, time, user name, tool order)       (REVISION)
+     WRONG: system = f"Today is {date}. User: {name}.\n" + contract  (+ marker)
+     RIGHT: system = [contract + marker];  user msg = f"Today is {date}. User: {name}.\n{q}"
+     Rule: fixed stuff first (cached), changing stuff after the marker.
+  Gaps longer than the TTL (users every 20-40 min) -> use "ttl": "1h"
+  Prefix too small (600-token HR prompt) -> silently never cached
+
+CACHE != CONTEXT                                                          (REVISION)
+  Claude Code resends the whole chat EVERY message. Cache expiry = one full-price
+  message (re-write), then cheap again. Expiry costs money, never memory.
+
+QUESTIONS (my result)
+  Q1 which usage field proves caching; read/write cost   a OK, b PARTIAL (missed write 1.25x)
+  Q2 date + user name at top of cached system prompt     WRONG
+  Q3 600-token prompt, cache reads always 0              WRONG
+  Q4 50K case file, questions every 20-40 min            OK (ttl 1h)
+  Q5 "Claude forgets after cache expiry"                 PARTIAL (false, but context is never lost)
+  Re-check: f"Season: {season}\n" + 8K book  vs  f"Time: {datetime.now()}\n" + 8K book

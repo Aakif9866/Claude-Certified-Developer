@@ -1,0 +1,47 @@
+08.5 — THINKING                      (learned 2026-12-07, 3.5/5, items for revision)
+Source: 08-claude-api-mechanics/README.md section 5; lab: api-lab/lab.py thinking()
+
+RULES
+  Without thinking: Claude writes the answer straight away -> content = [text]
+  With thinking: a reasoning step first, in its own block -> content = [thinking, text]
+  CURRENT models (Haiku/Sonnet/Opus 5.5):
+     thinking={"type": "adaptive"}  +  output_config={"effort": "high"}      (REVISION)
+     both are OBJECTS; effort = low | medium | high | xhigh | max
+     effort is a STEER: the model decides whether and how much to think
+     (an easy question may get no thinking block at all)
+  OLD style (older models only): thinking={"type": "enabled", "budget_tokens": N}
+     needs 1024 <= N < max_tokens (thinking happens inside max_tokens)    (REVISION)
+     on current models -> 400 "use thinking.type.adaptive and output_config.effort"
+  display: "omitted" (DEFAULT, empty text) | "summarized" (readable summary)
+     BOTH billed the same. Empty text does not mean free.
+  Thinking tokens are billed as OUTPUT tokens (the expensive kind).
+  content[0] is now the thinking block -> loop on type == "text" for the answer.
+  Tool loops: send the assistant turn back UNCHANGED, thinking block +
+     signature included. display only controls whether YOU can read it.   (REVISION)
+     easy way: messages.append({"role": "assistant", "content": r.content})
+
+WHEN TO USE
+  high: maths, planning, tricky debugging, multi-step policy (multi-step reasoning, not "importance")
+  low:  extraction (invoice numbers), classification (ticket tags)
+
+RIGHT CALL
+  r = client.messages.create(model="claude-haiku-5-5", max_tokens=4000,
+      thinking={"type": "adaptive", "display": "summarized"},
+      output_config={"effort": "high"},
+      messages=[{"role": "user", "content": q}])
+  reply = "".join(b.text for b in r.content if b.type == "text")
+
+TOOL LOOP (what to send after a tool_use with thinking)
+  [{"role": "assistant", "content": [
+      {"type": "thinking", "thinking": "", "signature": "Zx91..."},
+      {"type": "tool_use", "id": "toolu_44", "name": "check_stock", "input": {"medicine": "Insulin"}}]},
+   {"role": "user", "content": [
+      {"type": "tool_result", "tool_use_id": "toolu_44", "content": "In stock: 12 pens"}]}]
+
+QUESTIONS (my result)
+  Q1 two params for careful reasoning on sonnet-5-5          PARTIAL (shape/object)
+  Q2 empty thinking block in a tool loop, dev drops it       a OK, b PARTIAL, c WRONG
+  Q3 low/high: invoice extraction, 3-policy refund, tagging  OK
+  Q4 enabled+budget 2000, max_tokens 1500 on Haiku 5.5       PARTIAL (missed budget < max_tokens)
+  Q5 reply = r.content[0].text is blank                      OK
+  Re-check: [thinking "Ab12", tool_use toolu_09], tool says "Refund approved" -> write next 2 messages

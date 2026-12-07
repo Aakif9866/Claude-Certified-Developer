@@ -1,0 +1,42 @@
+08.7 — MESSAGE BATCHES API           (learned 2026-12-07, 3.5/5, items for revision)
+Source: 08-claude-api-mechanics/README.md section 7; lab: api-lab/lab.py batch_submit() / batch_status()
+
+WHY
+  Bulk work nobody is waiting on -> hand it over in one bundle, processed in background, 50% off.
+
+RULES
+  50% cheaper | up to 100,000 requests / 256 MB | most < 1 h, MAX 24 h | results kept 29 days
+  Each request = {"custom_id": <your label>, "params": {normal Messages request}}
+  Results come back in ANY order -> key by custom_id, NEVER zip()          (REVISION)
+  Result types: succeeded / errored / canceled / expired  (S-E-C-E)        (REVISION)
+     "ended" = processing_status of the WHOLE batch, not a result type
+  Stacks with prompt caching (cache read 0.1x on top of the 50%)
+  in_progress for 15 min is NORMAL -> keep polling; resubmitting = paying twice
+     + duplicate results                                                   (REVISION)
+  Single turn per request: PDFs, images, structured output, thinking all OK;
+     tool LOOPS don't fit (need a second batch for round 2)
+  Use structured output + enum to force allowed labels (lab got "Neutral")
+
+TIMELINE
+  1 submit   batches.create(requests=[...])  -> {"id":"msgbatch_01ABC","processing_status":"in_progress"}
+  2 poll     batches.retrieve(id)            -> {"processing_status":"ended","request_counts":{...}}
+  3 results  batches.results(id)             -> lines with custom_id + result.type, unordered
+
+RIGHT SAVE
+  requests = [{"custom_id": p.id, "params": {...}} for p in products]
+  for r in client.messages.batches.results(batch_id):
+      if r.result.type == "succeeded": db.save(r.custom_id, r.result.message.content[0].text)
+      else: retry_later.append(r.custom_id)
+
+USE / DON'T
+  YES: nightly evals, tagging backlogs, catalogue descriptions, invoice PDF extraction,
+       transcript summaries, moderation of yesterday's posts, translation, backfills
+  NO:  chatbot replies, live support, autocomplete (a user can't wait up to 24 h)
+  Exam pick: "80K reviews overnight, cheapest" -> Batches + Haiku + enum, match by custom_id
+
+QUESTIONS (my result)
+  Q1 discount / max time / 4 result types                  a OK, b OK, c PARTIAL
+  Q2 chatbot vs 300K ticket re-tag vs nightly evals        OK
+  Q3 zip() saves wrong descriptions                        PARTIAL (reason OK, no fix)
+  Q4 batches vs caching, pick one?                         OK (they stack)
+  Q5 in_progress after 15 min, resubmit                    PARTIAL (pay twice; just poll)

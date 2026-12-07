@@ -1,0 +1,28 @@
+19.R — TOPIC 19 REVIEW + EXAM CORNER   (2026-12-07, 5/6)
+Source: 19-ai-application-security/README.md section 6
+
+EXAM TRAPS (all three are "prompt or model instead of architecture")
+  "Add 'ignore malicious instructions' to the system prompt" -> helps, never enough alone
+  "Use a bigger, smarter model"                              -> architecture is the fix
+  "Render model HTML directly"                               -> escape/sanitise first
+
+QUESTIONS (my result)
+  Q1 research agent emailed data found on a page  C  OK (remove email tool / approval + untrusted tags)
+  Q2 reporting agent DB access                    B  OK (read-only, scoped)
+  Q3 national IDs not needed                      B  OK (redact/tokenise, keep out of logs)
+  Q4 innerHTML                                    B  OK (insecure output -> XSS -> textContent)
+  Q5 which agent has the full trifecta            B  WRONG (I picked the 3 safe ones)       (REVISION)
+  Q6 jailbreak vs injection                       B  OK (user breaks safety vs instructions in content)
+
+TRIFECTA CHECK, WORKED (P private / U untrusted / S send out)
+  FAQ bot, no tools                         P- U- S-  safe
+  Coding agent: private repo + public       P+ U+ S+  LETHAL -> cut S (human approves PRs/comments)
+     GitHub issues + public PRs/comments
+  PDF summariser, returns to same user      P~ U+ S-  low risk
+  Calculator                                P- U- S-  safe
+  Spot words: private/internal/inbox + public/web/anyone + post/send/email/comment
+  Usually exactly ONE option has all three.
+
+HABIT: give a one-line reason for every pick (it rules out the distractors).
+Re-check: HR agent reads salary files + CVs emailed by applicants + emails candidates
+          -> P+ U+ S+ = all three (cut: human approves outgoing emails)

@@ -17,9 +17,9 @@ Size: READMEs ~80-100 lines. Mostly concepts + scenarios, little code.
 B. CHUNK MAP  (9 chunks)
 ======================================================================
 19 — AI APPLICATION SECURITY   (19-ai-application-security/README.md)
-  [ ] 19.1  Prompt injection + the "lethal trifecta"
-  [ ] 19.2  Data leakage & PII + other threats
-  [ ] 19.R  Review round + exam corner
+  [x] 19.1  Prompt injection + the "lethal trifecta"
+  [x] 19.2  Data leakage & PII + other threats
+  [x] 19.R  Review round + exam corner
 
 20 — GUARDRAILS & SAFE DEPLOYMENT   (20-guardrails-and-safe-deployment/README.md)
   [ ] 20.1  Defence in depth (5 layers) + hooks as guardrails
@@ -42,10 +42,43 @@ C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
 ======================================================================
 D. REVISION ITEMS (carried misses; clear when answered OK in a review)
 ======================================================================
-  (none yet)
+  19.1  indirect injection = a third party hides instructions in content the agent reads;
+        bigger risk for agents (user innocent, arrives via trusted tools)
+  19.1  trifecta = one check PER APP; name all 3 legs; cut the leg the app can live without
+        (email assistant: cut auto-send, not inbox)
+        19.R: still WRONG -> spot words: private/internal + public/anyone-can-write + post/send/email
+  19.1  least privilege for SQL bot = READ-ONLY, narrowly scoped DB user
+  19.1  tags = prompt layer (lowers odds); code layers block for certain
+        (fetch_url -> URL allow-list = validate tool args)
+  19.2  4 leak places + defence each: prompt=redact | output=filter | logs=restrict+retention
+        | system prompt=no secrets
+  19.2  TOKENISE = placeholder ID + private mapping table, swap back later
+  19.2  insecure output handling: innerHTML -> XSS (fix textContent); eval() -> code exec
+        (fix: structured output + your code does the maths); same for SQL (parameterise)
+  19.2  jailbreak (user breaks SAFETY rules, "DAN") != prompt injection (app does owner-unintended
+        actions); MCP auto-update leak = SUPPLY CHAIN (review + pin)
 
 ======================================================================
 E. PROGRESS LOG
 ======================================================================
 date        | chunk | score | weak spots / rule to remember
 ------------|-------|-------|---------------------------------------------
+2026-12-07  | 19.1  | 2.25/5| Q3 OK (HITL, least privilege, hooks). Q1 a PARTIAL b WRONG (indirect
+            |       |       | = hidden instructions in read content; bigger risk). Q2 PARTIAL (legs not
+            |       |       | named; cut auto-send, not inbox). Q4 PARTIAL (say read-only DB user).
+            |       |       | Q5 WRONG (tags don't stop it; URL allow-list in code). Trifecta = per app.
+            |       |       | Re-check: calendar assistant (calendar + invites from anyone + public Slack).
+            |       |       | NEXT: 19.2 Data leakage & PII + other threats.
+2026-12-07  | 19.2  | 3/5   | Q3 OK, Q5c OK. Q1 PARTIAL (no defences). Q2 PARTIAL (term = tokenise).
+            |       |       | Q4 PARTIAL (name: insecure output handling -> XSS; eval fix missing).
+            |       |       | Q5a PARTIAL (supply chain), Q5b WRONG (DAN = jailbreak, not injection).
+            |       |       | Re-check: SQL f-string with claude_output (insecure output, parameterise).
+            |       |       | NEXT: 19.R review round + exam corner.
+2026-12-07  | 19.R  | 5/6   | Q1-4, Q6 OK (jailbreak = user breaks safety; injection = in content -> 19.2
+            |       |       | carry CLEARED). Q5 WRONG: picked the 3 SAFE agents; trifecta = coding agent
+            |       |       | (private repo + public issues + public PRs/comments). Skipped reasons on Q1-4.
+            |       |       | Re-check: HR agent (salary files + emailed CVs + email candidates) = all 3.
+            |       |       | NEXT: 20.1 Defence in depth + hooks.
+2026-12-07  | 20.1  |  -    | PAUSED. Reading done (5 layers, action gates = enforcing layer, PreToolUse
+            |       |       | hook exit 2 = block, deny/ask rules, DROP TABLE = hook + no-DROP DB user,
+            |       |       | plan mode trap). ON RESUME: doubts pause, then 20.1 questions.

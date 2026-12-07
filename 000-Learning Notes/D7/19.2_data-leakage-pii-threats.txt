@@ -1,0 +1,37 @@
+19.2 — DATA LEAKAGE & PII + OTHER THREATS   (learned 2026-12-07, 3/5, items for revision)
+Source: 19-ai-application-security/README.md sections 3-4
+
+PII = anything pointing to a real person (name, phone, email, Aadhaar, PAN, card, medical)
+
+4 LEAK PLACES + DEFENCE                                                     (REVISION)
+  1 PROMPT         -> redact/mask before sending; TOKENISE IDs ([CUST_7781] + private
+                      mapping table, swap back in your code later)          (REVISION)
+                      rule: if the task doesn't need it, don't send it
+  2 OUTPUT         -> filter for sensitive patterns before showing
+  3 LOGS           -> restrict access + set retention (auto-delete) + redact before logging
+  4 SYSTEM PROMPT  -> assume it leaks; NO secrets. Keys/passwords in env vars on the server;
+                      tool code uses them, Claude never sees them
+  Data controls: zero-data-retention (ZDR); Bedrock/Vertex regions for data residency
+
+OTHER THREATS
+  Jailbreak          user talks model into breaking SAFETY rules ("pretend you're DAN")
+                     -> harmlessness screens, consistent refusals, abuse monitoring   (REVISION)
+                     != prompt injection (app made to do owner-unintended actions, often 3rd party)
+  Excessive agency   more tools than needed (delete_account on an FAQ bot)
+                     -> fewer tools, narrow scopes, approvals
+  Insecure output    code trusts model output and RUNS/RENDERS it                     (REVISION)
+    browser: innerHTML = reply -> XSS (attacker script steals cookies) -> textContent
+    python:  eval(reply) -> code runs on server -> structured output + your code computes
+    SQL:     f"... WHERE {reply}" -> parameterised queries
+    rule: model output = untrusted input. Display as text, parse as data, never run as code.
+  Supply chain       3rd-party MCP/plugin malicious or compromised (auto-update leaks files)
+                     -> review like any dependency; PIN versions
+  System-prompt leak -> no secrets in it
+
+QUESTIONS (my result)
+  Q1 4 leak places + defences                        PARTIAL (no defences)
+  Q2 HR bot PAN/bank, term for placeholders          PARTIAL (tokenise)
+  Q3 DB password in system prompt                    OK (env var; tool code uses it)
+  Q4 innerHTML + eval                                PARTIAL (name, XSS, eval fix)
+  Q5 a MCP auto-update / b DAN / c extra tools       a PARTIAL (supply chain), b WRONG (jailbreak), c OK
+  Re-check: db.execute(f"SELECT * FROM orders WHERE {claude_output}")

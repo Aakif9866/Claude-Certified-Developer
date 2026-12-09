@@ -17,11 +17,11 @@ Size: 22 ~115 lines, 23 ~160 lines. Technical, but builds directly on 08.2 + the
 B. CHUNK MAP  (9 chunks)
 ======================================================================
 22 — TOOL IMPLEMENTATION   (22-tool-implementation/README.md)
-  [ ] 22.1  How tool use works + tool_choice
-  [ ] 22.2  Parallel tool use + tool errors (is_error)
-  [ ] 22.3  Writing good tool descriptions (the #1 lever)
-  [ ] 22.4  Client vs server tools + which mechanism
-  [ ] 22.R  Review round + exam corner
+  [x] 22.1  How tool use works + tool_choice
+  [x] 22.2  Parallel tool use + tool errors (is_error)
+  [x] 22.3  Writing good tool descriptions (the #1 lever)
+  [x] 22.4  Client vs server tools + which mechanism
+  [x] 22.R  Review round + exam corner
 
 23 — MCP SERVER DEPLOYMENT   (23-mcp-server-deployment/README.md)
   [ ] 23.1  Architecture + server primitives (who controls each)
@@ -40,6 +40,18 @@ C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
 ======================================================================
 D. REVISION ITEMS (carried misses; clear when answered OK in a review)
 ======================================================================
+  22.1  tool_use = Claude wants YOUR CODE to run a tool -> append msg, run fn, send tool_result, call again
+  22.1  tool_result.tool_use_id MUST equal tool_use.id; role = user  (22.R: still missed the link name)
+  22.1  loop stops on ANY other stop_reason (end_turn, max_tokens...); safety cap = MAX_TURNS
+  22.4  server tool response = server_tool_use + web_search_tool_result + text, ONE response, end_turn
+  22.4  pause_turn = long server job paused -> send conversation back as-is, Claude continues
+  22.3  tool def = name + description + INPUT schema (no output schema exists)
+  22.3  overlapping tools -> fix descriptions AND merge into fewer, distinct tools
+  22.3  fixed values (status) -> ENUM in input_schema (tick boxes, not free text)
+  22.2  order matters -> tool_choice {"type":"auto","disable_parallel_tool_use":true} (exact name)
+  22.2  good error helps CLAUDE retry by itself (what failed + fix), not "user friendly"
+  22.2  tool exception -> catch, tool_result is_error:true + what failed + how to fix; loop CONTINUES
+        (NOT "something went wrong, try again" = the bad vague error)  22.R: PARTIAL again (forgot is_error)
   (none yet)
 
 ======================================================================
@@ -47,3 +59,21 @@ E. PROGRESS LOG
 ======================================================================
 date        | chunk | score | weak spots / rule to remember
 ------------|-------|-------|---------------------------------------------
+2026-12-09  | 22.1  | 2.5/5 | Q4 OK. Q1 PARTIAL (your code runs it, not "call agent"). Q2 PARTIAL (ids
+            |       |       | match). Q3 PARTIAL (any other stop_reason; MAX_TURNS). Q5 WRONG (forced
+            |       |       | + thinking = error -> auto + instruction). Doubts: tool call vs agent, LangGraph
+            |       |       | = same loop, code = 06 expense-agent loop_raw.py. PLAN: 22 -> 03 agent arch.
+            |       |       | NEXT: 22.2 Parallel tool use + tool errors.
+2026-12-09  | 22.2  | 3/5   | Q1 OK (one msg, 3 results), Q3 OK. Q2 PARTIAL (disable_parallel_tool_use).
+            |       |       | Q4 PARTIAL (helps Claude self-correct). Q5 WRONG (catch -> is_error + fix).
+            |       |       | NEXT: 22.3 Writing good tool descriptions.
+2026-12-09  | 22.3  | 2.5/5 | Q1 OK (no output schema), Q2 OK. Q3 PARTIAL (merge overlapping tools).
+            |       |       | Q4 WRONG (enum in input_schema). Q5 WRONG (output lands in context ->
+            |       |       | short output). Built simple_tool_call.py + bank_spend_tool.py (free demos) + flow
+            |       |       | diagram. NEXT: 22.4 Client vs server tools.
+2026-12-09  | 22.4  | 2.25/4| Q1 OK, Q4 a/b/d OK. Q2 PARTIAL (what comes back). Q3 WRONG (pause_turn
+            |       |       | -> resend as-is). Q4c WRONG (always-run rule = hook). Part 2 stories DROPPED
+            |       |       | (user: inconsistent). NEXT: 22.R review round.
+2026-12-09  | 22.R  | 5/6   | Q1,Q2,Q5,Q6 OK -> CLEARED: forced tool error, short output, hook.
+            |       |       | Q3 PARTIAL (tool_use_id links). Q4 PARTIAL (is_error:true + fix message).
+            |       |       | Topic 22 DONE. 23 parked. NEXT TODAY: 03 Agent architecture (D1).

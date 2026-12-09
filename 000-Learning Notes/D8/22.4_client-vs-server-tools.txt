@@ -1,0 +1,21 @@
+22.4 — CLIENT vs SERVER TOOLS + WHICH MECHANISM   (2026-12-09, 2.25/4)
+Source: 22-tool-implementation/README.md sections 6-7
+
+CLIENT tool: YOUR app runs it (DB, internal API, email). You write the tool_use -> tool_result loop.
+SERVER tool: ANTHROPIC runs it (web search, web fetch, code execution). Just enable:
+  "tools": [{"type": "web_search_<version>", "name": "web_search"}]
+  response (ONE call, end_turn): server_tool_use -> web_search_tool_result -> text. No loop.
+  pause_turn = long job paused -> send conversation back as-is -> Claude continues.
+
+WHICH MECHANISM
+  generic web search / run code           server tool
+  one app, one private action             client (custom) tool
+  same integration, many apps/hosts/teams MCP server
+  procedure / know-how (+ scripts)        Skill (SKILL.md, on demand)
+  rule that must ALWAYS run               Hook (not a tool; e.g. format after every edit)
+
+QUESTIONS (my result)
+  Q1 who runs client / web search      OK
+  Q2 server tool loop? what returns    PARTIAL (all blocks in one response)
+  Q3 pause_turn                        WRONG (resend as-is)
+  Q4 a MCP OK | b client OK | c HOOK (said server tool) WRONG | d Skill OK

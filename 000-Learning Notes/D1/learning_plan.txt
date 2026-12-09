@@ -17,10 +17,10 @@ Size: Mixed: 03/04 short and conceptual; 05/06/07 longer, with labs. Builds on 0
 B. CHUNK MAP  (17 chunks)
 ======================================================================
 03 — AGENT ARCHITECTURE   (03-agent-architecture/README.md)
-  [ ] 03.1  What is an agent + building blocks
-  [ ] 03.2  Workflow vs agent (most tested D1 idea)
-  [ ] 03.3  Four ways to build an agent with Claude + why agents fail
-  [ ] 03.R  Review round
+  [x] 03.1  What is an agent + building blocks
+  [x] 03.2  Workflow vs agent (most tested D1 idea)
+  [x] 03.3  Four ways to build an agent with Claude + why agents fail
+  [x] 03.R  Review round
 
 04 — WORKFLOW ARCHITECTURE   (04-workflow-architecture/README.md)
   [ ] 04.1  Prompt chaining + routing
@@ -64,3 +64,13 @@ E. PROGRESS LOG
 ======================================================================
 date        | chunk | score | weak spots / rule to remember
 ------------|-------|-------|---------------------------------------------
+2026-12-09  | 03.1  | 4/5   | Q2,Q3,Q5 OK. Q1 PARTIAL (defining = model picks next step). Q4 PARTIAL
+            |       |       | (only guardrails missing -> runaway loop). Done out of order (after D8 22).
+            |       |       | NEXT: 03.2 Workflow vs agent.
+2026-12-09  | 03.2  | 2/4   | Q1 B OK (claims = workflow), Q2 C OK (DevOps = agent). Q3 WRONG (picked B;
+            |       |       | C = 1 call). Q4 skipped. Questions now exam-style MCQ (user asked: exam level).
+            |       |       | NEXT: 03.3 Four ways to build + why agents fail.
+2026-12-09  | 03.3  | 5/5   | All OK (Agent SDK, Managed Agents + runtime, cap + repeat detection,
+            |       |       | checkpoints, prune/compact/sub-agents). NEXT: 03.R review round.
+2026-12-09  | 03.R  | 6/6   | All OK -> CLEARED 03.1 + 03.2 revision items. Topic 03 DONE.
+            |       |       | NEXT: 04.1 Prompt chaining + routing (later). Today: 18 + 19 read-then-test.

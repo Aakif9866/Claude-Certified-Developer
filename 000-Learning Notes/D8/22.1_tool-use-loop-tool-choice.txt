@@ -1,0 +1,27 @@
+22.1 — HOW TOOL USE WORKS + TOOL_CHOICE   (2026-12-09, 2.5/5)
+Source: 22-tool-implementation/README.md sections 1-2. Real code: 06 expense-agent/loop_raw.py
+
+STORY: waiter (Claude) + kitchen (your code). Menu = tools. Kitchen ticket = tool_use (id).
+       Kitchen note back = tool_result (same ticket no.). Waiter serves = end_turn.
+
+LOOP
+  1 send tools [{name, description, input_schema}] + messages
+  2 Claude -> stop_reason "tool_use", block {type tool_use, id toolu_01, name, input}
+  3 append assistant msg; run fn; send role=user [{type tool_result, tool_use_id toolu_01, content}]
+  4 repeat until stop_reason != tool_use (end_turn, max_tokens...); cap MAX_TURNS
+  Claude NEVER runs code.
+
+TOOL CALL vs AGENT: tool call = 1 round. Agent = LLM in a loop choosing tools until done.
+LangGraph bind_tools/ToolNode = same loop. "Weather of capital of India" = chained tool use
+(web_search -> Delhi -> get_weather). 2 tools on 1 LLM = single agent, not multi-agent.
+
+TOOL_CHOICE   auto (default) | any (some tool) | tool+name (forced) | none
+  forced any/tool + extended thinking = ERROR; 5.5 models reject forced
+  -> auto + clear instruction, or strict:true (args guaranteed to match schema)
+
+QUESTIONS (my result)
+  Q1 stop_reason tool_use meaning      PARTIAL (your code runs the tool)
+  Q2 write tool_result                 PARTIAL (role user OK; tool_use_id = id)
+  Q3 when loop stops + cap             PARTIAL (any other stop_reason; MAX_TURNS)
+  Q4 match tool_choice                 OK
+  Q5 forced tool + thinking            WRONG (error -> auto + instruction / strict)

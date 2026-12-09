@@ -1,0 +1,9 @@
+19 — AI APP SECURITY: READ-THEN-TEST   (2026-12-09, 9/10)
+Source: D7/19.1, 19.2, 19.R notes (user re-read them)
+
+TEST: 1 C indirect OK | 2 B OK | 3 B trifecta OK | 4 B cut a leg OK | 5 B URL allow-list in code OK
+      6 B TOKENISE (said A redact) WRONG | 7 B insecure output/XSS OK (by memory, understand better)
+      8 B jailbreak OK | 9 B supply chain, pin OK | 10 C never in system prompt OK
+TOKENISE vs REDACT: redact = delete for good. Tokenise = "Ravi" -> PERSON_1, keep map, swap back after.
+XSS: innerHTML runs any <script> Claude was tricked into writing -> attacker code in user's browser.
+     textContent shows it as plain text. Model output = untrusted input.

@@ -1,0 +1,7 @@
+22.R — REVIEW ROUND   (2026-12-09, 5/6)
+Q1 two tools "Searches the database"   OK   rewrite: what returns + when / when NOT
+Q2 forced tool on 5.5 + thinking       OK   rejected -> auto + clear instruction / strict
+Q3 2 tool_use -> reply                 PARTIAL  1 user message; linked by tool_use_id
+Q4 tool throws KeyError                PARTIAL  is_error:true + what failed + how to fix
+Q5 50 MB log returned                  OK   lands in context -> top-k / filtered
+Q6 linter after every edit             OK   hook

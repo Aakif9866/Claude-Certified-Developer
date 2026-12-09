@@ -1,0 +1,8 @@
+21.R — REVIEW ROUND   (2026-12-09, 4/6)
+
+Q1 Bedrock auth                  OK   IAM role
+Q2 web widget + key              OK   key on backend, widget calls /api/chat
+Q3 injected DELETE FROM patients PARTIAL  read-only DB user (SELECT only), DB refuses; no extra agent
+Q4 dev burns prod budget         PARTIAL  separate workspaces + SPEND LIMIT (logs = CCTV, limit = lock)
+Q5 leak first/last step          OK   rotate first ... secret scanner (pre-commit + CI) last
+Q6 PreToolUse block exit code    WRONG    2 = STOP. 1 = hook broke, tool still runs. 0 = go.

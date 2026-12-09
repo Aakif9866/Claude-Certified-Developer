@@ -17,10 +17,10 @@ Size: READMEs ~85-125 lines. Conceptual with before -> after prompt examples. 18
 B. CHUNK MAP  (10 chunks)
 ======================================================================
 18 — PROMPT ENGINEERING   (18-prompt-engineering/README.md)
-  [ ] 18.1  Principles + the prompt template
-  [ ] 18.2  Structured output: the reliability ladder
-  [ ] 18.3  Other techniques + before -> after examples
-  [ ] 18.R  Review round + exam corner
+  [x] 18.1  Principles + the prompt template
+  [x] 18.2  Structured output: the reliability ladder
+  [x] 18.3  Other techniques + before -> after examples
+  [x] 18.R  Review round + exam corner
 
 17 — CONTEXT ENGINEERING   (17-context-engineering/README.md)
   [ ] 17.1  Two failure modes (bloat / drift) + fixes
@@ -39,6 +39,9 @@ C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
 ======================================================================
 D. REVISION ITEMS (carried misses; clear when answered OK in a review)
 ======================================================================
+  18.1  ORDER: long document at TOP, question at BOTTOM (picked question first)
+  18.2  most reliable JSON on current models = STRUCTURED OUTPUTS (output_config.format json_schema),
+        NOT forced tool_choice (rejected on 5.5; only "classic" exam answer)
   (none yet)
 
 ======================================================================
@@ -46,3 +49,6 @@ E. PROGRESS LOG
 ======================================================================
 date        | chunk | score | weak spots / rule to remember
 ------------|-------|-------|---------------------------------------------
+2026-12-09  | 18    | 8/10  | READ-THEN-TEST (user read README, 10 MCQs, no teaching). 18.1-18.R ticked.
+            |       |       | WRONG: Q2 (doc top, question bottom), Q7 (structured outputs > forced tool).
+            |       |       | NEXT: 17.1 Two failure modes (bloat / drift).

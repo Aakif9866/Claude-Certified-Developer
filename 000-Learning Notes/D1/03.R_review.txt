@@ -1,0 +1,2 @@
+03.R — REVIEW ROUND (2026-12-09, 6/6)
+Q1 email routing B workflow | Q2 C agent def | Q3 B hard cap | Q4 C 1 call | Q5 B least priv + approval | Q6 C guardrails

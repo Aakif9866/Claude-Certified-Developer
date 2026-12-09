@@ -27,9 +27,9 @@ B. CHUNK MAP  (9 chunks)
   [x] 20.R  Review round + exam corner
 
 21 — IDENTITY, SECRETS & KEYS   (21-identity-secrets-key-management/README.md)
-  [ ] 21.1  API key rules + least privilege
-  [ ] 21.2  Console org structure + leak response playbook
-  [ ] 21.R  Review round + exam corner
+  [x] 21.1  API key rules + least privilege
+  [x] 21.2  Console org structure + leak response playbook
+  [x] 21.R  Review round + exam corner
   [ ] D7.FINAL  12 mixed D7 questions, exam style (~15 min)
 
 ======================================================================
@@ -42,27 +42,25 @@ C. IMPLEMENTATION (hands-on, FREE / local, no live Claude calls unless I say so)
 ======================================================================
 D. REVISION ITEMS (carried misses; clear when answered OK in a review)
 ======================================================================
-  19.1  indirect injection = a third party hides instructions in content the agent reads;
-        bigger risk for agents (user innocent, arrives via trusted tools)
-  19.1  trifecta = one check PER APP; name all 3 legs; cut the leg the app can live without
-        (email assistant: cut auto-send, not inbox)
-        19.R: still WRONG -> spot words: private/internal + public/anyone-can-write + post/send/email
   19.1  least privilege for SQL bot = READ-ONLY, narrowly scoped DB user
-  19.1  tags = prompt layer (lowers odds); code layers block for certain
-        (fetch_url -> URL allow-list = validate tool args)
   19.2  4 leak places + defence each: prompt=redact | output=filter | logs=restrict+retention
         | system prompt=no secrets
-  19.2  TOKENISE = placeholder ID + private mapping table, swap back later
-  19.2  insecure output handling: innerHTML -> XSS (fix textContent); eval() -> code exec
+  19.2  (12-09 test: WRONG again, picked redact) TOKENISE = placeholder ID + private mapping table, swap back later
+  19.2  (12-09: answered OK by memory, user wants to UNDERSTAND it better) insecure output handling: innerHTML -> XSS (fix textContent); eval() -> code exec
         (fix: structured output + your code does the maths); same for SQL (parameterise)
-  19.2  jailbreak (user breaks SAFETY rules, "DAN") != prompt injection (app does owner-unintended
-        actions); MCP auto-update leak = SUPPLY CHAIN (review + pin)
 
   20.1  layer 3 (action gates) examples: deny/ask rules, PreToolUse hook, human approval,
         tool-arg validation in code
   20.1  plan mode = REAL block of ALL edits (not a suggestion) -> overkill; use targeted hook/deny
   20.1  PreToolUse exit code 2 = block; PostToolUse runs AFTER -> cannot block
         20.R: still WRONG (picked exit 1). 1 = hook errored, tool STILL runs; 2 = STOP
+        21.R: WRONG 3rd time ("don't remember"). HOOK: 0 go | 1 hook broke, tool runs | 2 STOP
+  21.1  reporting agent = SCOPED read-only DB user (DB itself refuses DROP) + identity per agent
+  21.1  dev burns prod budget = separate workspaces + SPEND LIMIT each (limit stops the burn)
+        21.R: PARTIAL again (said keys + logs). logs = CCTV, spend limit = the lock
+  21.2  Console = Org -> Workspaces (SPEND LIMIT here) -> API keys; roles = people, not a level
+  21.2  secret scanner runs in 2 places: PRE-COMMIT hook + CI
+  21.1  prod key home = env var OR SECRET MANAGER; never = code, prompts, clients, GIT
 
 ======================================================================
 E. PROGRESS LOG
@@ -98,3 +96,20 @@ date        | chunk | score | weak spots / rule to remember
 2026-12-08  | 20.R  | 5/6   | Q1,Q3-6 OK -> CLEARED: DROP TABLE 2 layers, bypass only in sandbox,
             |       |       | spend limit / 529 backoff+fallback. Q2 WRONG again (exit 1 -> must be 2).
             |       |       | NEXT: 21.1 API key rules + least privilege.
+2026-12-09  | 21.1  | 2.5/5 | Q2 OK (client key = public -> backend proxy). Q1 PARTIAL (missed secret
+            |       |       | manager + git). Q3 WRONG (Bedrock -> IAM role). Q4 PARTIAL (scoped
+            |       |       | read-only DB user IS the fix). Q5 PARTIAL (missed spend limit). -> REVISION.
+            |       |       | TODAY'S PLAN: 21, 22, 23 loop; then 18 + 19 read-then-test; end review list.
+            |       |       | NEXT: 21.2 Console org structure + leak response playbook.
+2026-12-09  | 21.2  | 3/5   | Q2-4 OK (billing role; rotate first; force-push != safe). Q1 PARTIAL
+            |       |       | (3rd level = API keys; limit at workspace). Q5 PARTIAL (pre-commit + CI).
+            |       |       | NEXT: 21.R review round + exam corner.
+2026-12-09  | 21.R  | 4/6   | Q1 IAM role OK (CLEARED), Q2 backend OK, Q5 rotate->scanner OK (CLEARED).
+            |       |       | Q3 PARTIAL (read-only DB user, no extra agent). Q4 PARTIAL (spend limit,
+            |       |       | 2nd miss). Q6 WRONG (exit 2 = block, 3rd miss).
+            |       |       | D7.FINAL left for later (today's plan moves to 22, 23).
+            |       |       | NEXT: D7.FINAL (later) | today -> D8 22.1.
+2026-12-09  | 19    | 9/10  | READ-THEN-TEST (user read notes, 10 MCQs). CLEARED: indirect injection,
+            |       |       | trifecta (coding agent), tags vs code allow-list, jailbreak/DAN, supply chain.
+            |       |       | WRONG: Q6 tokenise (picked redact). Q7 insecure output OK but by memory ->
+            |       |       | user wants to understand XSS/innerHTML better. NEXT: D7.FINAL.

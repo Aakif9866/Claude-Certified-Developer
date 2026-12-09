@@ -1,0 +1,13 @@
+18 — PROMPT ENGINEERING: READ-THEN-TEST   (2026-12-09, 8/10)
+Source: 18-prompt-engineering/README.md (user read it; no teaching loop)
+
+KEY RULES
+  explicit (task, audience, format, length, what not) | give the WHY (beats CAPITALS)
+  system = role + standing rules; user = task + data | XML tags; untrusted text = data
+  long doc TOP, question BOTTOM | 3-5 DIVERSE examples incl. edge case | evals, one change at a time
+  JSON ladder: ask < example+tags < tool input_schema(+strict) < STRUCTURED OUTPUTS (output_config.format)
+  forced tool_choice = classic answer only (5.5 rejects) | prefill = rejected on current models
+  ALWAYS validate values (Pydantic) | stop_reason max_tokens -> raise max_tokens (truncation)
+
+TEST: 1 B OK | 2 B (said A) WRONG | 3 A OK | 4 B OK | 5 B OK | 6 C OK | 7 D (said C) WRONG
+      8 B OK | 9 B OK | 10 A OK

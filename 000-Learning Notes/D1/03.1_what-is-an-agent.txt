@@ -1,0 +1,24 @@
+03.1 — WHAT IS AN AGENT + BUILDING BLOCKS   (2026-12-09, 4/5)
+Source: 03-agent-architecture/README.md sections 1-2
+
+AGENT = LLM that CHOOSES ITS OWN NEXT STEP in a loop (tool -> result -> decide -> ... -> end_turn)
+WORKFLOW = path your code fixes in advance (03.2)
+
+EXAMPLE: Expense Analyst "Nov vs Oct?"
+  T1 sum_by Nov + sum_by Oct (parallel) -> T2 Claude sees Dining jump -> find_transactions Dining
+  -> T3 end_turn. Nobody coded T2 = agent.
+
+6 BLOCKS
+  model        Sonnet default, Opus hardest, Haiku cheap workers
+  tools        requested by model, run by your code
+  loop         while stop_reason == tool_use
+  memory/state messages + external (files, DB, memory tool)
+  guardrails   iteration cap, token/cost budget, timeout, human approval, hooks
+  environment  file system, sandbox, APIs
+
+QUESTIONS (my result)
+  Q1 define agent             PARTIAL (model picks next step in a loop)
+  Q2 6 blocks                 OK
+  Q3 who chose Dining drill   OK
+  Q4 no cap/budget            PARTIAL (only guardrails missing; runaway loop)
+  Q5 match blocks             OK

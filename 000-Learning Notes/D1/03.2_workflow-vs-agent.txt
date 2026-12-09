@@ -1,0 +1,19 @@
+03.2 — WORKFLOW vs AGENT   (2026-12-09, 2/4)
+Source: 03-agent-architecture/README.md section 3
+
+WORKFLOW = your code fixes the steps; LLM fills each step. AGENT = model chooses next step.
+  invoice pipeline (extract -> validate -> summarise, always) = WORKFLOW
+  bug fixer / "site is slow, find why" (next step depends on findings) = AGENT
+              workflow                 agent
+  decides     your code                model
+  predictable high (test, cost)        lower
+  best for    known steps              open-ended: research, coding, troubleshooting
+  risk        low                      compounding errors, runaway loops, cost
+ORDER OF PREFERENCE: 1 well-prompted call (+retrieval) -> workflow -> agent
+  20-page handbook Q&A = 1 call with the doc in the prompt.
+
+QUESTIONS (my result)
+  Q1 10k claims/day fixed steps        OK (B workflow)
+  Q2 DevOps "site slow"                OK (C agent, read-only tools)
+  Q3 HR handbook 20 pages              WRONG (picked B workflow; C = 1 call)
+  Q4 when workflow / agent             skipped

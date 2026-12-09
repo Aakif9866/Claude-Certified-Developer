@@ -1,0 +1,17 @@
+03.3 — FOUR WAYS TO BUILD + WHY AGENTS FAIL   (2026-12-09, 5/5)
+Source: 03-agent-architecture/README.md sections 4-5
+
+                     loop by              hosted by
+1 Messages API       you                  you        full control
+2 Tool Runner        SDK                  you        loop over YOUR tools
+3 Claude Agent SDK   SDK (Claude Code)    you        built-in Read/Edit/Bash + hooks + permissions in YOUR app
+4 Managed Agents     Anthropic            Anthropic  loop + sandbox per session; bills SESSION RUNTIME + tokens
+
+FAILURES -> FIX
+  compounding errors   -> checkpoints + validation between steps
+  runaway loops        -> iteration cap + detect repeated identical calls
+  context bloat        -> prune, compact, sub-agents
+  over-permissioned    -> least privilege + human approval (irreversible)
+TRAP: "prompt says stop when done" -> still a HARD CAP in code.
+
+QUESTIONS (all MCQ): Q1 C | Q2 B | Q3 B | Q4 B | Q5 B  -> 5/5

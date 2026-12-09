@@ -1,0 +1,27 @@
+21.2 — CONSOLE ORG STRUCTURE + LEAK PLAYBOOK   (2026-12-09, 3/5)
+Source: 21-identity-secrets-key-management/README.md sections 3-5
+
+STORY: PayFlow (support bot, invoice reader, dev team)
+
+CONSOLE
+  Organisation (company, billing)
+   -> Workspaces (per team/env: own keys + SPEND LIMIT + rate limits)
+     -> API keys
+  Member roles (people): admin | developer | billing -> smallest role that fits
+
+LEAK PLAYBOOK (order)
+  1 ROTATE/REVOKE now (assume already scraped)
+  2 remove from code + git HISTORY (deleting the commit is not enough)
+  3 check usage logs for abuse
+  4 key was in a client -> move calls to backend
+  5 add SECRET SCANNING: pre-commit hook + CI
+TRAP: "deleted/force-pushed the commit, no rotate needed" -> WRONG, rotate.
+
+SCANNER: scan_secrets.py --staged -> finds sk-ant-... -> exit 1 -> commit blocked
+
+QUESTIONS (my result)
+  Q1 3 levels + where spend limit      PARTIAL (Org/Workspace/API keys; limit = workspace)
+  Q2 accountant role                   OK (billing)
+  Q3 playbook order                    OK
+  Q4 force-pushed within 2 min         OK (still rotate)
+  Q5 stop next leak                    PARTIAL (scanner in pre-commit + CI)

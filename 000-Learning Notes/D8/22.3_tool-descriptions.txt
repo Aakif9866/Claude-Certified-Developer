@@ -1,0 +1,23 @@
+22.3 — WRITING GOOD TOOL DESCRIPTIONS (#1 LEVER)   (2026-12-09, 2.5/5)
+Source: 22-tool-implementation/README.md section 5
+Demos (free): D8/simple_tool_call.py (weather), D8/bank_spend_tool.py (read-only DB tool)
+
+STORY: new intern + drawer of forms. Bad labels ("Form 2") -> wrong pick. Relabel, don't fire.
+
+Claude sees ONLY: name + description + input_schema. Wrong tool picked -> FIX DESCRIPTIONS first.
+DESCRIPTION 5 parts: what | when | when NOT | params | returns  (3-4+ sentences)
+  clear name (search_orders not tool1) | param descriptions + examples (C-1234, 2026-01-31)
+  ENUM for fixed values (tick boxes) | required fields
+  FEWER, DISTINCT tools (get_order/find_order/search_orders -> merge)
+  SHORT output (top 10, not 8,000 rows) -> everything returned lands in context
+
+FLOW (bank demo): user -> app sends question + tools -> Claude tool_use (picks values)
+  -> APP runs fixed parameterised SQL as read-only user -> DB result -> app sends tool_result
+  -> Claude end_turn answer. Claude never touches DB. customer_id from login session.
+
+QUESTIONS (my result)
+  Q1 3 things Claude reads             OK (no output schema)
+  Q2 5 parts                           OK
+  Q3 3 overlapping tools               PARTIAL (merge them too)
+  Q4 status gets "sent"                WRONG (enum in input_schema)
+  Q5 8,000 orders returned             WRONG (lands in context -> short output)

@@ -1,0 +1,24 @@
+22.2 — PARALLEL TOOL USE + TOOL ERRORS   (2026-12-09, 3/5)
+Source: 22-tool-implementation/README.md sections 3-4
+
+STORY: travel agent, 2 phones at once (flight + hotel) -> ONE combined update.
+
+PARALLEL
+  several tool_use blocks in one reply -> run all -> ONE user message with ALL tool_results
+  (each with its own tool_use_id). Wrong: one message per result.
+  order matters -> "tool_choice": {"type":"auto","disable_parallel_tool_use": true}
+  parallel = independent (Delhi + Mumbai weather) | chained = step 2 needs step 1 (2 rounds)
+
+ERRORS
+  {"type":"tool_result","tool_use_id":..,"is_error":true,
+   "content":"City 'Bombay' not found. Try the official name, e.g. 'Mumbai'."}
+  good error = what failed + how to fix -> Claude retries by itself
+  bad error  = "Error" / "500" / "something went wrong, try again"
+  code: try run_tool ... except Exception as e: out, err = f"Error: {e}", True  (never crash)
+
+QUESTIONS (my result)
+  Q1 3 tool_use blocks -> reply        OK
+  Q2 order matters setting             PARTIAL (disable_parallel_tool_use in tool_choice)
+  Q3 parallel vs chained               OK
+  Q4 Error 404 vs helpful is_error     PARTIAL (helps Claude self-correct)
+  Q5 tool exception crashes loop       WRONG (catch -> is_error + fix, loop continues)

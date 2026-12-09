@@ -1,0 +1,28 @@
+21.1 — API KEY RULES + LEAST PRIVILEGE   (2026-12-09, 2.5/5)
+Source: 21-identity-secrets-key-management/README.md sections 1-2
+
+API KEY = house key, not password. Whoever holds it IS you (your bill, your limits).
+
+KEY RULES
+  lives in   env var (dev .env, gitignored) | SECRET MANAGER in prod (Vault, AWS/GCP SM)
+  never in   code | prompts | client apps (browser/mobile) | git
+  clients    browser/mobile -> YOUR backend (holds key) -> Anthropic
+             obfuscate/encrypt in app = useless (app must decrypt on the device)
+  envs       separate workspace + key per env (dev/staging/prod) and per app
+             + SPEND LIMIT each (buggy dev loop stops at $50, prod untouched)
+  rotate     regularly (~90d), IMMEDIATELY on leak, revoke unused
+  Claude Code  deny Read(./.env), Read(./.env.*), Read(./secrets/**); .env in .gitignore
+
+LEAST PRIVILEGE (only what the job needs, only as long as needed)
+  identity per app/agent       audit + revoke one alone
+  scoped DB user               report_reader: SELECT on 3 tables -> DROP TABLE = permission denied
+  short-lived tokens           OAuth / STS (~1h), stolen token dies
+  Bedrock/Vertex/Foundry       IAM ROLE (service account / managed identity), no static key
+  remote MCP                   OAuth (users) + TLS (transit)
+
+QUESTIONS (my result)
+  Q1 key homes + never list            PARTIAL (missed secret manager, git)
+  Q2 encrypted key in Flutter app      OK (backend proxy)
+  Q3 Bedrock auth                      WRONG -> IAM role
+  Q4 reporting agent as postgres       PARTIAL (scoped read-only user IS the fix; identity OK)
+  Q5 dev loop burned prod budget       PARTIAL (separate workspaces + SPEND LIMIT)

@@ -1,0 +1,21 @@
+20.R — TOPIC 20 REVIEW + EXAM CORNER   (2026-12-08, 5/6)
+Source: 20-guardrails-and-safe-deployment/README.md section 6
+
+EXAM TRAPS (all = soft fix where a hard lock is needed)
+  "Plan mode to block force pushes"           -> blocks EVERYTHING; use targeted hook/deny rule
+  "Strong system prompt guarantees safety"    -> only action gates enforce
+  "bypassPermissions in CI is fine"           -> only inside a sandbox
+
+QUESTIONS (my result)
+  Q1 guarantee never edit .env          B  OK (PreToolUse hook)
+  Q2 hook blocks with exit code         C  WRONG (said B = exit 1)            (REVISION, 2nd miss)
+  Q3 two independent layers, no delete  B  OK (hook + read-only DB user)
+  Q4 runaway weekend loop               B  OK (spend limit + max turns)
+  Q5 529 overloaded                     B  OK (backoff + fallback)
+  Q6 bypassPermissions on build server     OK (only in sandbox, blast radius)
+
+EXIT CODES (PreToolUse hook)
+  0 = all fine -> tool runs
+  1 = the HOOK itself errored -> Claude Code shows the error and CARRIES ON -> tool STILL runs!
+  2 = BLOCK -> tool does not run; stderr reason goes back to Claude
+  Hook: "1 = oops (my script broke), 2 = STOP".  Exit 1 is the exam trap.

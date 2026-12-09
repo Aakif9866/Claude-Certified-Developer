@@ -1,0 +1,30 @@
+20.2 — SANDBOXING + SAFE DEPLOYMENT   (2026-12-08, ~3.5/5)
+Source: 20-guardrails-and-safe-deployment/README.md sections 3-5
+
+STORY: CodeHelper, an agent that writes AND runs code, going live.
+
+SANDBOX = playroom with plastic floors (mess stays inside)
+  files    only its project folder
+  network  egress ALLOW-LIST (pypi.org ok, evil.com blocked)
+  keys     short-lived, least-privilege
+  bypassPermissions (no approval prompts): ONLY inside a sandbox. Laptop/CI host = NO.
+
+SAFE DEPLOYMENT: problem -> practice
+  silent model change ("latest")     -> PIN the model ID
+  new prompt may be worse             -> EVALS in CI before shipping
+  hidden bug in new version           -> CANARY 5% / feature flag
+  529 overloaded (busy server)        -> BACKOFF retry + FALLBACK model
+  runaway loop burning money          -> SPEND LIMIT per workspace + max turns/tokens
+  risky output (legal/medical/money)  -> HUMAN REVIEW
+  can't tell why it broke             -> LOGS/TRACING (PII hidden)
+  harmful output LIVE                 -> KILL SWITCH first, investigate after
+
+RELEASE ORDER: pin -> evals -> canary 5% -> watch logs -> full rollout
+HOOK: money -> spend limit | busy server -> backoff + fallback | surprise change -> pin
+
+QUESTIONS (my result)
+  Q1 3 sandbox limits                 OK (files, network, keys)
+  Q2 bypassPermissions on laptop      PARTIAL (no, but missed "only in a sandbox")   (REVISION)
+  Q3 release order                    OK
+  Q4 harmful output live              OK (kill switch first)
+  Q5 match: a loop->spend limit WRONG (said evals) | b pin OK | c 529->backoff+fallback WRONG (REVISION)

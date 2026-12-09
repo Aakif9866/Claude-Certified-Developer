@@ -22,9 +22,9 @@ B. CHUNK MAP  (9 chunks)
   [x] 19.R  Review round + exam corner
 
 20 — GUARDRAILS & SAFE DEPLOYMENT   (20-guardrails-and-safe-deployment/README.md)
-  [ ] 20.1  Defence in depth (5 layers) + hooks as guardrails
-  [ ] 20.2  Sandboxing + safe deployment practices
-  [ ] 20.R  Review round + exam corner
+  [x] 20.1  Defence in depth (5 layers) + hooks as guardrails
+  [x] 20.2  Sandboxing + safe deployment practices
+  [x] 20.R  Review round + exam corner
 
 21 — IDENTITY, SECRETS & KEYS   (21-identity-secrets-key-management/README.md)
   [ ] 21.1  API key rules + least privilege
@@ -58,6 +58,12 @@ D. REVISION ITEMS (carried misses; clear when answered OK in a review)
   19.2  jailbreak (user breaks SAFETY rules, "DAN") != prompt injection (app does owner-unintended
         actions); MCP auto-update leak = SUPPLY CHAIN (review + pin)
 
+  20.1  layer 3 (action gates) examples: deny/ask rules, PreToolUse hook, human approval,
+        tool-arg validation in code
+  20.1  plan mode = REAL block of ALL edits (not a suggestion) -> overkill; use targeted hook/deny
+  20.1  PreToolUse exit code 2 = block; PostToolUse runs AFTER -> cannot block
+        20.R: still WRONG (picked exit 1). 1 = hook errored, tool STILL runs; 2 = STOP
+
 ======================================================================
 E. PROGRESS LOG
 ======================================================================
@@ -82,3 +88,13 @@ date        | chunk | score | weak spots / rule to remember
 2026-12-07  | 20.1  |  -    | PAUSED. Reading done (5 layers, action gates = enforcing layer, PreToolUse
             |       |       | hook exit 2 = block, deny/ask rules, DROP TABLE = hook + no-DROP DB user,
             |       |       | plan mode trap). ON RESUME: doubts pause, then 20.1 questions.
+2026-12-08  | 20.1  | ~2/4  | Q1 PARTIAL (no examples), Q2 PARTIAL (missed no-DROP DB user),
+            |       |       | Q3 PARTIAL (plan mode = real block of all edits, not suggestion),
+            |       |       | Q4a OK, Q4b/c WRONG (exit 2; Post can't block). Re-check skipped -> REVISION.
+            |       |       | NEXT: 20.2 Sandboxing + safe deployment.
+2026-12-08  | 20.2  | ~3.5/5| Q1,Q3,Q4 OK. Q2 PARTIAL (bypass only in sandbox). Q5 a/c swapped
+            |       |       | (loop -> spend limit; 529 -> backoff + fallback), b OK. No re-check.
+            |       |       | NEXT: 20.R review round + exam corner.
+2026-12-08  | 20.R  | 5/6   | Q1,Q3-6 OK -> CLEARED: DROP TABLE 2 layers, bypass only in sandbox,
+            |       |       | spend limit / 529 backoff+fallback. Q2 WRONG again (exit 1 -> must be 2).
+            |       |       | NEXT: 21.1 API key rules + least privilege.
